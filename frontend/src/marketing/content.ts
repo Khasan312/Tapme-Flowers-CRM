@@ -178,9 +178,9 @@ export const operator = {
   location: "г. Бишкек, Кыргызская Республика",
   phone: "+996 558 628 228",
   phoneHref: "tel:+996558628228",
-  privacyEmail: "privacy@tapme.kg",
-  securityEmail: "security@tapme.kg",
-  supportEmail: "support@tapme.kg",
+  privacyEmail: "admin@tapme.kg",
+  securityEmail: "admin@tapme.kg",
+  supportEmail: "admin@tapme.kg",
 } as const;
 
 // Keep the registered Cyrillic name next to the transliteration for Meta reviewers.
