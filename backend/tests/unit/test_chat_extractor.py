@@ -45,14 +45,34 @@ def response(content=None, finish="stop"):
     }
 
 
-def adapter(handler):
+def adapter(handler, **options):
     return MistralChatExtractor(
         "SECRET-TEST",
         "ministral-3b-2512",
         client_factory=lambda **kwargs: Mistral(
             **kwargs, client=httpx.Client(transport=httpx.MockTransport(handler))
         ),
+        **options,
     )
+
+
+@pytest.mark.parametrize(
+    ("options", "host"),
+    [
+        ({}, "api.eu.mistral.ai"),
+        ({"server_url": ""}, "api.eu.mistral.ai"),
+        ({"server_url": "https://mistral.example"}, "mistral.example"),
+    ],
+)
+def test_requests_stay_on_the_eu_endpoint_unless_overridden(options, host):
+    hosts = []
+
+    def handle(request):
+        hosts.append(request.url.host)
+        return httpx.Response(200, json=response())
+
+    adapter(handle, **options).extract(context())
+    assert hosts == [host]
 
 
 def test_official_sdk_payload_and_usage():

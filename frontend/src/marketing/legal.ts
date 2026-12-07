@@ -44,14 +44,14 @@ export const legalDocuments: Record<string, LegalDocument> = {
         title: "Подключённые каналы и ИИ",
         paragraphs: [
           "При подключении WhatsApp или Instagram Tapme получает сообщения, доступные вложения, статусы и идентификаторы в пределах разрешений интеграции. Meta обрабатывает данные по своим условиям. Отключение канала очищает активные секреты подключения, при этом история переписки сохраняется. Данные из WhatsApp и Instagram не продаются и не используются для рекламы, профилирования или обучения моделей ИИ.",
-          "При включённой функции подготовки заказа сервис отправляет поставщику ИИ Mistral AI (Франция, Европейский союз) текст сообщений, текущие поля заказа и сведения каталога. Tapme использует платный тариф Mistral с отключённым использованием данных для обучения моделей. По условиям Mistral запросы и ответы могут храниться у поставщика ограниченное время для контроля злоупотреблений. Сотрудник проверяет результат перед сохранением заказа.",
+          "При включённой функции подготовки заказа сервис отправляет поставщику ИИ Mistral AI (Франция) текст сообщений, текущие поля заказа и сведения каталога. Модель обрабатывает запросы в дата-центрах стран ЕС и ЕАСТ. Tapme использует платный тариф Mistral с отключённым использованием данных для обучения моделей. По условиям Mistral запросы и ответы могут храниться у поставщика ограниченное время для контроля злоупотреблений. Сотрудник проверяет результат перед сохранением заказа.",
         ],
       },
       {
         title: "Доступ, хранение и передача",
         paragraphs: [
           "Доступ получают уполномоченные сотрудники магазина в пределах роли, специалисты с техническим доступом для обслуживания и поставщики, необходимые для подключённых функций.",
-          "База данных, файлы (фото заказов и вложения) и резервные копии хранятся на серверах Hetzner Online GmbH в Финляндии (Европейский союз), то есть за пределами Кыргызской Республики. Если магазин подключает WhatsApp или Instagram, сообщения обрабатывает Meta по своим условиям, в том числе за пределами Кыргызской Республики. Если в рабочем пространстве включена подготовка заказа с помощью ИИ, текст переписки передаётся Mistral AI (Европейский союз). Письма на адреса @tapme.kg обрабатывает Google. Передача нужна для оказания услуг по договору с магазином. Магазин сообщает об этом своим покупателям.",
+          "База данных, файлы (фото заказов и вложения) и резервные копии хранятся на серверах Hetzner Online GmbH в Финляндии (Европейский союз), то есть за пределами Кыргызской Республики. Если магазин подключает WhatsApp или Instagram, сообщения обрабатывает Meta по своим условиям, в том числе за пределами Кыргызской Республики. Если в рабочем пространстве включена подготовка заказа с помощью ИИ, текст переписки передаётся Mistral AI (обработка в странах ЕС и ЕАСТ). Письма на адреса @tapme.kg обрабатывает Google. Передача нужна для оказания услуг по договору с магазином. Магазин сообщает об этом своим покупателям.",
           "Данные магазина — клиенты, заказы, переписка, вложения и фото — хранятся, пока магазин пользуется сервисом. После прекращения доступа магазин в течение 30 дней может запросить выгрузку своих данных, затем они удаляются. Резервные копии базы создаются при обновлении сервиса. Копии старше 30 дней удаляются при следующем обновлении, кроме трёх последних: они сохраняются для восстановления. Обработанные технические события каналов удаляются через 30 дней. Технические журналы серверов ограничены по объёму и регулярно перезаписываются.",
         ],
       },
@@ -144,7 +144,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         title: "Приложение 1. Субобработчики и передача за пределы страны",
         paragraphs: [
-          "Принимая оферту, магазин письменно соглашается на привлечение: Hetzner Online GmbH (Финляндия) — сервер, база, файлы и резервные копии; Mistral AI (Франция) — подготовка черновика заказа, только если функция включена; Google — почта для обращений на адреса @tapme.kg. WhatsApp и Instagram предоставляет Meta по условиям, которые магазин принимает при подключении канала.",
+          "Принимая оферту, магазин письменно соглашается на привлечение: Hetzner Online GmbH (Финляндия) — сервер, база, файлы и резервные копии; Mistral AI (Франция, обработка в странах ЕС и ЕАСТ) — подготовка черновика заказа, только если функция включена; Google — почта для обращений на адреса @tapme.kg. WhatsApp и Instagram предоставляет Meta по условиям, которые магазин принимает при подключении канала.",
           "Нового субобработчика исполнитель привлекает только после письменного согласия магазина.",
           "Данные передаются за пределы Кыргызской Республики для оказания услуг по этой оферте. Магазин сообщает покупателям о передаче и получает согласие, когда оно требуется. Пример текста: «Для оформления заказа мы используем сервис Tapme. Ваши имя, контакты, адрес и переписка хранятся на сервере в Финляндии, а сообщения WhatsApp и Instagram обрабатывает Meta. Подробнее: политика конфиденциальности Tapme».",
         ],
@@ -283,14 +283,14 @@ export const legalDocuments: Record<string, LegalDocument> = {
         title: "WhatsApp, Instagram and AI",
         paragraphs: [
           "When a shop connects WhatsApp or Instagram, Tapme receives messages, available attachments, statuses and identifiers within the permissions granted to the integration. Meta processes data under its own terms. Disconnecting a channel clears the active connection secrets; message history is kept. WhatsApp and Instagram data is not sold and is not used for advertising, profiling or training AI models.",
-          "When order drafting is enabled, the service sends message text, current order fields and catalogue details to the AI provider Mistral AI (France, European Union). Tapme uses a paid Mistral plan with the use of data for model training turned off. Under Mistral's terms, requests and responses may be stored by the provider for a limited time for abuse monitoring. A staff member checks the result before saving the order.",
+          "When order drafting is enabled, the service sends message text, current order fields and catalogue details to the AI provider Mistral AI (France). The model processes requests in data centres in EU and EFTA countries. Tapme uses a paid Mistral plan with the use of data for model training turned off. Under Mistral's terms, requests and responses may be stored by the provider for a limited time for abuse monitoring. A staff member checks the result before saving the order.",
         ],
       },
       {
         title: "Access, storage and transfers",
         paragraphs: [
           "Access is given to authorised shop staff within their role, specialists with technical access for maintenance, and the providers needed for connected features.",
-          "The database, files (order photos and attachments) and backups are stored on servers of Hetzner Online GmbH in Finland (European Union), outside the Kyrgyz Republic. If a shop connects WhatsApp or Instagram, Meta processes messages under its own terms, including outside the Kyrgyz Republic. If AI order drafting is enabled, message text is sent to Mistral AI (European Union). Email to @tapme.kg addresses is processed by Google. These transfers are needed to provide the service under the contract with the shop. The shop informs its buyers about them.",
+          "The database, files (order photos and attachments) and backups are stored on servers of Hetzner Online GmbH in Finland (European Union), outside the Kyrgyz Republic. If a shop connects WhatsApp or Instagram, Meta processes messages under its own terms, including outside the Kyrgyz Republic. If AI order drafting is enabled, message text is sent to Mistral AI (processed in EU and EFTA countries). Email to @tapme.kg addresses is processed by Google. These transfers are needed to provide the service under the contract with the shop. The shop informs its buyers about them.",
           "Shop data (customers, orders, messages, attachments and photos) is kept while the shop uses the service. After access ends, the shop has 30 days to request an export, and then the data is deleted. Database backups are made when the service is updated. Backups older than 30 days are deleted at the next update, except the three most recent, which are kept for recovery. Processed technical channel events are deleted after 30 days. Server logs are limited in size and regularly overwritten.",
         ],
       },
