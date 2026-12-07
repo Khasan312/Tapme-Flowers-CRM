@@ -166,6 +166,9 @@ export const legalLinks = [
   { path: "privacy", label: "Политика конфиденциальности" },
   { path: "offer", label: "Публичная оферта" },
   { path: "terms", label: "Пользовательское соглашение" },
+  { path: "data-deletion", label: "Удаление данных" },
+  { path: "en/privacy", label: "Privacy Policy" },
+  { path: "en/data-deletion", label: "Data Deletion" },
 ] as const;
 
 // The name must match the documents submitted for Meta business verification exactly.
@@ -178,4 +181,10 @@ export const operator = {
   privacyEmail: "privacy@tapme.kg",
   securityEmail: "security@tapme.kg",
   supportEmail: "support@tapme.kg",
+} as const;
+
+// Keep the registered Cyrillic name next to the transliteration for Meta reviewers.
+export const operatorEn = {
+  name: `Individual Entrepreneur Osmonaliev Arsen Almazbekovich (${operator.name})`,
+  location: "Bishkek, Kyrgyz Republic",
 } as const;

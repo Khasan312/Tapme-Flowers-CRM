@@ -540,11 +540,17 @@ function Subpage({ path }: { path: string }) {
 
   if (document)
     return (
-      <>
-        <Intro kicker="ПРАВОВАЯ ИНФОРМАЦИЯ" title={document.title} />
+      <div lang={document.lang}>
+        <Intro
+          kicker={document.lang === "en" ? "LEGAL" : "ПРАВОВАЯ ИНФОРМАЦИЯ"}
+          title={document.title}
+        />
         <article className="mk-wrap mk-section mk-article">
           <p className="mk-legal-notice">{document.notice}</p>
-          <nav className="mk-legal-toc" aria-label="Содержание">
+          <nav
+            className="mk-legal-toc"
+            aria-label={document.lang === "en" ? "Contents" : "Содержание"}
+          >
             {document.sections.map(({ title }, i) => (
               <a key={title} href={`#section-${i + 1}`}>
                 {title}
@@ -559,7 +565,12 @@ function Subpage({ path }: { path: string }) {
               ))}
             </section>
           ))}
-          <nav className="mk-related" aria-label="Другие документы">
+          <nav
+            className="mk-related"
+            aria-label={
+              document.lang === "en" ? "Other documents" : "Другие документы"
+            }
+          >
             {legalLinks
               .filter((link) => link.path !== path)
               .map((link) => (
@@ -569,7 +580,7 @@ function Subpage({ path }: { path: string }) {
               ))}
           </nav>
         </article>
-      </>
+      </div>
     );
 
   if (item) {
@@ -801,7 +812,7 @@ export function MarketingSite({ path }: { path: string }) {
     document.title = title
       ? `${title} · Tapme Flowers`
       : "Tapme Flowers — CRM для цветочных магазинов";
-    if (isLegal) {
+    if (isLegal && legalDocuments[path].draft) {
       const robots = document.createElement("meta");
       robots.name = "robots";
       robots.content = "noindex";
