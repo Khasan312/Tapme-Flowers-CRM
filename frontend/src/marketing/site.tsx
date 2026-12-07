@@ -29,6 +29,7 @@ import {
   operator,
   questions,
   solutions,
+  steps,
 } from "./content";
 import { ProductDemo } from "./demo";
 import { legalDocuments } from "./legal";
@@ -285,7 +286,7 @@ function Footer() {
           <div className="mk-footer-brand">
             <Logo />
             <p>
-              Заказы, клиенты и команда цветочного магазина в одном рабочем
+              Переписка с клиентами, заказы и доставка в одном рабочем
               пространстве.
             </p>
           </div>
@@ -384,13 +385,21 @@ function CTA({ animated = false }: { animated?: boolean }) {
         className={`mk-cta${animated ? " is-animated" : ""}${inView ? " is-in-view" : ""}`}
       >
         <span className="mk-kicker">
-          <BrandBadge size={15} /> TAPME FLOWERS
+          <BrandBadge size={15} /> TAPME
         </span>
-        <h2>Посмотрите, как заказ проходит от чата до доставки</h2>
-        <p>Откройте пример и попробуйте оформить букет из переписки.</p>
-        <a className="mk-btn mk-btn-dark" href={siteUrl("demo")}>
-          Открыть демо <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
+        <h2>Посмотрите, как сообщение становится заказом</h2>
+        <p>
+          Попробуйте демо или напишите нам. Поможем подключить каналы и
+          настроить CRM.
+        </p>
+        <div className="mk-actions">
+          <a className="mk-btn mk-btn-dark" href={siteUrl("demo")}>
+            Открыть демо <ArrowRight size={17} aria-hidden="true" />
+          </a>
+          <a className="mk-btn mk-btn-light" href={operator.whatsappHref}>
+            <MessageCircle size={17} aria-hidden="true" /> Написать в WhatsApp
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -402,35 +411,99 @@ function Home() {
       <section className="mk-hero">
         <div className="mk-wrap">
           <span className="mk-kicker">
-            <Sparkles size={15} /> TAPME FLOWERS · CRM ДЛЯ ЦВЕТОЧНЫХ МАГАЗИНОВ
+            <Sparkles size={15} aria-hidden="true" /> ПЕРЕПИСКА И ЗАКАЗЫ В ОДНОМ
+            МЕСТЕ
           </span>
           <h1>
-            От первого сообщения
-            <br /> <em>до вручения букета</em>
+            От сообщения
+            <br /> <em>до выполненного заказа</em>
           </h1>
           <p>
-            Переписка, заказы и доставки в одном месте. Для менеджеров,
-            флористов и курьеров вашей команды.
+            Отвечайте клиентам, оформляйте заказы, принимайте оплату и следите
+            за доставкой в одной CRM.
           </p>
           <div className="mk-actions">
             <a className="mk-btn mk-btn-dark" href={siteUrl("demo")}>
               <Play size={16} aria-hidden="true" /> Попробовать демо
             </a>
-            <a className="mk-btn mk-btn-light" href="#product-demo">
+            <a className="mk-btn mk-btn-light" href="#how-it-works">
               Как это работает <ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
+          <ul className="mk-channels" aria-label="Каналы">
+            <li>WhatsApp</li>
+            <li>Instagram</li>
+            <li className="is-soon">Telegram — скоро</li>
+          </ul>
           <div id="product-demo">
             <ProductDemo />
           </div>
         </div>
       </section>
+      <section
+        id="how-it-works"
+        className="mk-wrap mk-section"
+        aria-labelledby="home-steps-title"
+      >
+        <div className="mk-section-head">
+          <span className="mk-kicker">КАК ЭТО РАБОТАЕТ</span>
+          <h2 id="home-steps-title">Один заказ, четыре шага</h2>
+          <p>Детали не теряются между чатом, тетрадью и курьером.</p>
+        </div>
+        <ol className="mk-flow">
+          {steps.map(({ title, description }) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="mk-band" aria-labelledby="home-products-title">
+        <div className="mk-wrap mk-section">
+          <div className="mk-section-head">
+            <span className="mk-kicker">ПРОДУКТЫ</span>
+            <h2 id="home-products-title">Начали с цветов, идём дальше</h2>
+            <p>
+              У каждого бизнеса свои заказы, поэтому для каждого мы делаем свою
+              версию Tapme.
+            </p>
+          </div>
+          <div className="mk-products">
+            <article className="mk-product is-ready">
+              <span className="mk-status">Работает сейчас</span>
+              <h3>Tapme Flowers</h3>
+              <p>
+                CRM для цветочных магазинов. Менеджер, флорист и курьер видят
+                свою часть заказа, владелец — все точки сразу.
+              </p>
+              <a className="mk-text-link" href={siteUrl("solutions")}>
+                Решения для цветочных магазинов{" "}
+                <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </article>
+            <article className="mk-product">
+              <span className="mk-status">Скоро</span>
+              <h3>Торты и подарки</h3>
+              <p>
+                Для кондитерских и магазинов подарков: заказы к дате, предоплата
+                и доставка получателю.
+              </p>
+              <a className="mk-text-link" href={operator.whatsappHref}>
+                Рассказать о своих заказах{" "}
+                <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
       <section className="mk-wrap mk-section">
         <div className="mk-section-head">
-          <span className="mk-kicker">ПРОДУКТ</span>
-          <h2>Всё, что нужно для работы с заказом</h2>
+          <span className="mk-kicker">ВОЗМОЖНОСТИ</span>
+          <h2>Что уже есть в Tapme Flowers</h2>
           <p>
-            Отвечайте в чатах, оформляйте букеты и передавайте их в доставку.
+            Чаты, заказы, доставка и клиентская база. Для одного магазина и для
+            сети.
           </p>
         </div>
         <div className="mk-grid">
@@ -442,25 +515,6 @@ function Home() {
               path={`product/${item.id}`}
             />
           ))}
-        </div>
-      </section>
-      <section className="mk-band">
-        <div className="mk-wrap mk-section">
-          <div className="mk-section-head">
-            <span className="mk-kicker">РЕШЕНИЯ</span>
-            <h2>Для одного магазина и для сети</h2>
-            <p>Выберите сценарий, который ближе вашему бизнесу.</p>
-          </div>
-          <div className="mk-grid mk-grid-three">
-            {solutions.map((item, i) => (
-              <Card
-                key={item.id}
-                {...item}
-                icon={solutionIcons[i]}
-                path={`solutions/${item.id}`}
-              />
-            ))}
-          </div>
         </div>
       </section>
       <section

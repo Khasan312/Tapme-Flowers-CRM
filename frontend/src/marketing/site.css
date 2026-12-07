@@ -400,6 +400,98 @@
 .mk-hero #product-demo {
   margin-top: 42px;
 }
+.mk-channels {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mk-channels li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #e7efe3;
+  color: var(--mk-green);
+}
+.mk-channels .is-soon {
+  border: 1px dashed #b9c1b8;
+  padding-block: 4px;
+  background: transparent;
+  color: var(--mk-muted);
+}
+.mk-flow {
+  list-style: none;
+  counter-reset: flow;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+  margin: 0;
+  padding: 0;
+}
+.mk-flow li {
+  counter-increment: flow;
+  padding-top: 16px;
+  border-top: 2px solid var(--mk-purple);
+}
+.mk-flow li::before {
+  content: counter(flow);
+  color: var(--mk-purple);
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+}
+.mk-flow h3 {
+  margin: 8px 0;
+  font-size: 21px;
+  letter-spacing: -0.035em;
+}
+.mk-flow p,
+.mk-product p {
+  color: var(--mk-muted);
+}
+.mk-products {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 12px;
+}
+.mk-product {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 3vw, 34px);
+  border: 1px dashed #b9c1b8;
+  border-radius: 18px;
+}
+.mk-product.is-ready {
+  border: 1px solid var(--mk-line);
+  background: var(--mk-panel);
+}
+.mk-product h3 {
+  margin: 16px 0 10px;
+  font-size: clamp(23px, 3vw, 32px);
+  letter-spacing: -0.045em;
+}
+.mk-product p {
+  max-width: 480px;
+  margin-bottom: 14px;
+}
+.mk-product .mk-text-link {
+  margin-top: auto;
+}
+.mk-status {
+  color: var(--mk-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.is-ready .mk-status {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #e7efe3;
+  color: var(--mk-green);
+}
 .mk-section {
   padding-block: clamp(48px, 7vw, 100px);
 }
@@ -680,9 +772,6 @@
   max-width: 690px;
   margin: 12px auto;
 }
-.mk-cta .mk-btn {
-  margin-top: 24px;
-}
 .mk-footer {
   padding: 50px 0 23px;
   background: #eff1ec;
@@ -830,7 +919,8 @@
   }
 }
 @media (max-width: 1030px) {
-  .mk-grid:not(.mk-grid-three) {
+  .mk-grid:not(.mk-grid-three),
+  .mk-flow {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .mk-footer-main {
@@ -911,6 +1001,8 @@
     margin-top: 30px;
   }
   .mk-grid-three,
+  .mk-flow,
+  .mk-products,
   .mk-faq-section {
     grid-template-columns: 1fr;
   }

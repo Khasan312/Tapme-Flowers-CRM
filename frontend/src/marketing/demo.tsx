@@ -258,7 +258,7 @@ export function ProductDemo() {
         </div>
       </div>
       <p className="mk-demo-caption">
-        <span /> Интерактивный пример с вымышленными данными
+        <span /> Пример из Tapme Flowers с вымышленными данными
       </p>
     </section>
   );
