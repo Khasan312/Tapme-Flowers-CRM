@@ -60,7 +60,7 @@ const navigation = [
       })),
     ],
   },
-  { label: "Компания", links: [{ path: "company", label: "О Tapme Flowers" }] },
+  { label: "Компания", links: [{ path: "company", label: "О Tapme" }] },
   {
     label: "Помощь",
     links: [
@@ -99,11 +99,9 @@ function SiteLink({ link, current }: { link: Link; current?: string }) {
 
 function Logo() {
   return (
-    <a className="mk-logo" href={siteUrl()} aria-label="Tapme Flowers, главная">
+    <a className="mk-logo" href={siteUrl()} aria-label="Tapme, главная">
       <BrandBadge className="mk-logo-mark" size={34} />
-      <span>
-        tapme <b>Flowers</b>
-      </span>
+      <span>tapme</span>
     </a>
   );
 }
@@ -306,7 +304,7 @@ function Footer() {
         </div>
         <div className="mk-footer-bottom">
           <span>
-            © {new Date().getFullYear()} Tapme Flowers · {operator.name} ·{" "}
+            © {new Date().getFullYear()} Tapme · {operator.name} ·{" "}
             <a href={operator.phoneHref}>{operator.phone}</a> ·{" "}
             <a href={`mailto:${operator.supportEmail}`}>
               {operator.supportEmail}
@@ -404,7 +402,7 @@ function Home() {
       <section className="mk-hero">
         <div className="mk-wrap">
           <span className="mk-kicker">
-            <Sparkles size={15} /> CRM ДЛЯ ЦВЕТОЧНЫХ МАГАЗИНОВ
+            <Sparkles size={15} /> TAPME FLOWERS · CRM ДЛЯ ЦВЕТОЧНЫХ МАГАЗИНОВ
           </span>
           <h1>
             От первого сообщения
@@ -756,11 +754,11 @@ function Subpage({ path }: { path: string }) {
       <>
         <Intro
           kicker="КОМПАНИЯ"
-          title="О Tapme Flowers"
-          description="Мы создаём CRM для цветочных магазинов в Кыргызстане."
+          title="О Tapme"
+          description="Мы помогаем бизнесу в Кыргызстане вести переписку с клиентами и заказы в одном месте. Первый продукт — Tapme Flowers, CRM для цветочных магазинов."
         />
         <section className="mk-wrap mk-section mk-article">
-          <h2>Зачем мы делаем Tapme Flowers</h2>
+          <h2>С чего мы начали: Tapme Flowers</h2>
           <p>
             Цветочный заказ может начаться в WhatsApp, измениться в Instagram и
             закончиться у двери получателя. Мы собрали переписку, состав заказа,
@@ -783,7 +781,7 @@ function Subpage({ path }: { path: string }) {
 
   return (
     <Intro
-      kicker="TAPME FLOWERS"
+      kicker="TAPME"
       title="Страница не найдена"
       description={
         detail
@@ -810,8 +808,8 @@ export function MarketingSite({ path }: { path: string }) {
       solutions.find(({ id }) => path === `solutions/${id}`)?.title ??
       guides.find(({ id }) => path === `help/${id}`)?.title;
     document.title = title
-      ? `${title} · Tapme Flowers`
-      : "Tapme Flowers — CRM для цветочных магазинов";
+      ? `${title} · Tapme`
+      : "Tapme — переписка, заказы и доставка в одном месте";
     if (isLegal && legalDocuments[path].draft) {
       const robots = document.createElement("meta");
       robots.name = "robots";

@@ -33,7 +33,7 @@ export function staticLegalPages(): Plugin {
       };
 
       for (const [path, document] of Object.entries(legalDocuments)) {
-        const title = escape(`${document.title} · Tapme Flowers`);
+        const title = escape(`${document.title} · Tapme`);
         const sections = document.sections
           .map(
             ({ title, paragraphs }, i) =>

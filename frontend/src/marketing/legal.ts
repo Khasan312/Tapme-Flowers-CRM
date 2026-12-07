@@ -16,7 +16,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         title: "Владелец сервиса",
         paragraphs: [
-          `Tapme Flowers — сервис для работы с заказами, клиентами, доставкой и перепиской. Владелец сервиса — ${operator.name}, ${operator.location}, телефон ${operator.phone}. Запросы о персональных данных принимаются по адресу ${operator.privacyEmail}.`,
+          `Tapme — сервис для переписки с клиентами и ведения заказов. В него входит Tapme Flowers — CRM для цветочных магазинов. Политика действует для всех продуктов на этом сайте. Магазином здесь называется любая компания, которая пользуется Tapme. Владелец сервиса — ${operator.name}, ${operator.location}, телефон ${operator.phone}. Запросы о персональных данных принимаются по адресу ${operator.privacyEmail}.`,
         ],
       },
       {
@@ -94,7 +94,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         title: "Предмет договора",
         paragraphs: [
-          "Предполагается предоставление магазину доступа к рабочему пространству Tapme Flowers для ведения заказов, переписки, клиентской базы и доставки. Состав функций и ограничения определяются условиями выбранного доступа.",
+          "Предполагается предоставление магазину доступа к рабочему пространству Tapme для ведения заказов, переписки, клиентской базы и доставки. Состав функций и ограничения определяются условиями выбранного доступа.",
         ],
       },
       {
@@ -146,7 +146,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
         paragraphs: [
           "Принимая оферту, магазин письменно соглашается на привлечение: Hetzner Online GmbH (Финляндия) — сервер, база, файлы и резервные копии; Mistral AI (Франция) — подготовка черновика заказа, только если функция включена; Google — почта для обращений на адреса @tapme.kg. WhatsApp и Instagram предоставляет Meta по условиям, которые магазин принимает при подключении канала.",
           "Нового субобработчика исполнитель привлекает только после письменного согласия магазина.",
-          "Данные передаются за пределы Кыргызской Республики для оказания услуг по этой оферте. Магазин сообщает покупателям о передаче и получает согласие, когда оно требуется. Пример текста: «Для оформления заказа мы используем сервис Tapme Flowers. Ваши имя, контакты, адрес и переписка хранятся на сервере в Финляндии, а сообщения WhatsApp и Instagram обрабатывает Meta. Подробнее: политика конфиденциальности Tapme Flowers».",
+          "Данные передаются за пределы Кыргызской Республики для оказания услуг по этой оферте. Магазин сообщает покупателям о передаче и получает согласие, когда оно требуется. Пример текста: «Для оформления заказа мы используем сервис Tapme. Ваши имя, контакты, адрес и переписка хранятся на сервере в Финляндии, а сообщения WhatsApp и Instagram обрабатывает Meta. Подробнее: политика конфиденциальности Tapme».",
         ],
       },
       {
@@ -175,7 +175,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
         title: "Доступ к сервису",
         paragraphs: [
           `Сервис предоставляет ${operator.name}. Вопросы по работе сервиса: ${operator.supportEmail}.`,
-          "Tapme Flowers предназначен для работы цветочных магазинов с заказами, клиентами, сообщениями и доставкой. Учётную запись сотрудника создаёт владелец магазина, который назначает роль и доступ к точкам.",
+          "Tapme — сервис для переписки с клиентами и ведения заказов. В него входит Tapme Flowers — CRM для цветочных магазинов. Магазином здесь называется любая компания, которая пользуется Tapme. Учётную запись сотрудника создаёт владелец магазина, который назначает роль и доступ к точкам.",
         ],
       },
       {
@@ -255,7 +255,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         title: "Who we are",
         paragraphs: [
-          `Tapme Flowers is a CRM for flower shops: orders, customers, delivery and messaging. It is operated by ${operatorEn.name}, ${operatorEn.location}, phone ${operator.phone}. Send personal data requests to ${operator.privacyEmail}.`,
+          `Tapme is a service for customer messaging and order management. It includes Tapme Flowers, a CRM for flower shops. This policy covers all products on this website. "Shop" means any business that uses Tapme. Tapme is operated by ${operatorEn.name}, ${operatorEn.location}, phone ${operator.phone}. Send personal data requests to ${operator.privacyEmail}.`,
         ],
       },
       {

@@ -69,7 +69,7 @@ export function SignInPage({
       <form className="login-card" onSubmit={onSubmit}>
         {!platform && (
           <a className="login-site-link" href={siteUrl()}>
-            На главную Tapme Flowers
+            На главную Tapme
           </a>
         )}
         <span className="eyebrow">
