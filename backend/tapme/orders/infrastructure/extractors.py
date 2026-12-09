@@ -122,11 +122,17 @@ SCHEMA = {
 }
 
 
+# The privacy policy promises EU/EFTA inference; the global endpoint has no such guarantee.
+MISTRAL_EU_URL = "https://api.eu.mistral.ai"
+
+
 class MistralChatExtractor:
-    def __init__(self, api_key, model, client_factory=None):
+    def __init__(self, api_key, model, client_factory=None, server_url=MISTRAL_EU_URL):
         from mistralai.client import Mistral
 
         self.api_key, self.model = api_key, model
+        # An empty value would silently fall back to the SDK's global endpoint.
+        self.server_url = server_url or MISTRAL_EU_URL
         self.client_factory = client_factory or Mistral
 
     def extract(self, context):
@@ -138,7 +144,10 @@ class MistralChatExtractor:
             # Temporal reasoning stays in deterministic application rules, not the model.
             payload.pop("windows")
             with self.client_factory(
-                api_key=self.api_key, retry_config=None, timeout_ms=15000
+                api_key=self.api_key,
+                server_url=self.server_url,
+                retry_config=None,
+                timeout_ms=15000,
             ) as client:
                 for attempt in range(2):
                     try:

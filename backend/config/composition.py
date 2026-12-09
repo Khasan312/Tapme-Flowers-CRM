@@ -49,7 +49,11 @@ def chat_extractor():
 
     if settings.TAPME_AI_MODE == "demo" and settings.DEBUG and settings.TAPME_META_MODE == "fake":
         return DemoChatExtractor()
-    return MistralChatExtractor(settings.MISTRAL_API_KEY, settings.TAPME_AI_MODEL)
+    return MistralChatExtractor(
+        settings.MISTRAL_API_KEY,
+        settings.TAPME_AI_MODEL,
+        server_url=settings.MISTRAL_SERVER_URL,
+    )
 
 
 def workflow():
