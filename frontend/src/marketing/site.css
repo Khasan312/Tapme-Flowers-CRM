@@ -400,6 +400,29 @@
 .mk-hero #product-demo {
   margin-top: 42px;
 }
+.mk-hero-video {
+  max-width: 960px;
+  margin: 34px auto 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  background: #efe9f4;
+  box-shadow: 0 24px 60px -30px #0f2a2266;
+}
+.mk-hero-video :is(video, img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mk-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .mk-channels {
   list-style: none;
   display: flex;
@@ -412,16 +435,41 @@
   font-weight: 600;
 }
 .mk-channels li {
-  padding: 5px 12px;
+  --channel: #25d366;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 5px 14px 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--channel) 45%, white);
   border-radius: 999px;
-  background: #e7efe3;
-  color: var(--mk-green);
+  background: color-mix(in srgb, var(--channel) 10%, white);
 }
-.mk-channels .is-soon {
-  border: 1px dashed #b9c1b8;
-  padding-block: 4px;
-  background: transparent;
+.mk-channels [data-channel="instagram"] {
+  --channel: #e1306c;
+}
+.mk-channels [data-channel="telegram"] {
+  --channel: #26a5e4;
+}
+.mk-channels li:has(img) {
+  border-color: var(--mk-line);
+  background: white;
+}
+.mk-channels img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+.mk-channel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--channel);
+}
+.mk-channels small {
   color: var(--mk-muted);
+  font-size: 12px;
+  font-weight: 500;
 }
 .mk-flow {
   list-style: none;

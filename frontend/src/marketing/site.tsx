@@ -405,6 +405,69 @@ function CTA({ animated = false }: { animated?: boolean }) {
   );
 }
 
+// Official logo files are added by hand; see channel-logos/README.md.
+const channelLogos = import.meta.glob<string>(
+  "./channel-logos/*.{svg,png,webp}",
+  { eager: true, import: "default", query: "?url" },
+);
+const channels = [
+  { id: "whatsapp", name: "WhatsApp" },
+  { id: "instagram", name: "Instagram" },
+  { id: "telegram", name: "Telegram", soon: true },
+];
+
+function Channels() {
+  return (
+    <ul className="mk-channels" aria-label="Каналы">
+      {channels.map(({ id, name, soon }) => {
+        const logo = Object.entries(channelLogos).find(([file]) =>
+          file.startsWith(`./channel-logos/${id}.`),
+        )?.[1];
+        return (
+          <li key={id} data-channel={id}>
+            {logo ? (
+              <img src={logo} alt="" />
+            ) : (
+              <i className="mk-channel-dot" aria-hidden="true" />
+            )}
+            {name}
+            {soon && <small>скоро</small>}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function HeroVideo() {
+  // Plays once and stops on the ready order; reduced motion shows only the still frame.
+  const [motion] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const poster = siteUrl("hero/order-flow.jpg");
+  return (
+    <figure className="mk-hero-video">
+      {motion ? (
+        <video
+          src={siteUrl("hero/order-flow.mp4")}
+          poster={poster}
+          autoPlay
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        />
+      ) : (
+        <img src={poster} alt="" />
+      )}
+      <figcaption className="mk-visually-hidden">
+        Сообщения клиентов из телефона превращаются в готовый заказ на планшете
+        флориста.
+      </figcaption>
+    </figure>
+  );
+}
+
 function Home() {
   return (
     <>
@@ -430,11 +493,8 @@ function Home() {
               Как это работает <ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
-          <ul className="mk-channels" aria-label="Каналы">
-            <li>WhatsApp</li>
-            <li>Instagram</li>
-            <li className="is-soon">Telegram — скоро</li>
-          </ul>
+          <Channels />
+          <HeroVideo />
           <div id="product-demo">
             <ProductDemo />
           </div>
