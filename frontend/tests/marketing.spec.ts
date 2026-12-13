@@ -15,10 +15,21 @@ test("opens marketing for anonymous visitors and preserves the CRM entry", async
   );
   expect(authRequests).toBe(0);
 
-  // The waitlist is a plain form that opens the Google Form in a new tab.
-  const waitlist = page.locator("#waitlist");
-  await expect(waitlist).toHaveAttribute("action", /docs\.google\.com\/forms/);
-  await expect(waitlist).toHaveAttribute("target", "_blank");
+  // The waitlist is sent from the page to the Google Form and confirmed in place.
+  let posted = "";
+  await page.route("https://docs.google.com/**", async (route) => {
+    posted = route.request().postData() ?? "";
+    await route.fulfill({ status: 200, body: "" });
+  });
+  await page.getByLabel("Название компании").first().fill("Тестовая кофейня");
+  await page.getByLabel("Чем вы занимаетесь").first().fill("Кофе");
+  await page.getByLabel("Номер WhatsApp").first().fill("+996 555 000 000");
+  await page
+    .getByRole("button", { name: "Встать в лист ожидания" })
+    .first()
+    .click();
+  await expect(page.getByText("Спасибо, вы в листе ожидания")).toBeVisible();
+  expect(posted).toContain("entry.1405742615=%2B996+555+000+000");
 
   // The main site sends florists to the Tapme Flowers page with its real CRM screens.
   await page.getByRole("link", { name: "Открыть Tapme Flowers" }).click();
