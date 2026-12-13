@@ -30,6 +30,7 @@ import {
 } from "./content";
 import { legalDocuments } from "./legal";
 import { AutofillDemo, InboxDemo, TemplateDemo } from "./play";
+import { TabStage, useTabIndicator } from "./tab-motion";
 import { siteUrl } from "./routes";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
@@ -547,6 +548,8 @@ const screens = [
 
 function ProductScreens() {
   const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const { list, indicator } = useTabIndicator(active);
   const screen = screens[active];
 
   return (
@@ -557,7 +560,13 @@ function ProductScreens() {
     >
       <div className="mk-screens-head">
         <h2 id="screens-title">Как это выглядит в работе</h2>
-        <div role="tablist" aria-label="Экраны Tapme Flowers">
+        <div
+          ref={list}
+          role="tablist"
+          aria-label="Экраны Tapme Flowers"
+          className="mk-tabs"
+        >
+          {indicator}
           {screens.map(({ id, tab }, index) => (
             <button
               key={id}
@@ -566,7 +575,10 @@ function ProductScreens() {
               id={`screen-tab-${id}`}
               aria-selected={index === active}
               aria-controls="screen-panel"
-              onClick={() => setActive(index)}
+              onClick={() => {
+                setDirection(index - active);
+                setActive(index);
+              }}
             >
               {tab}
             </button>
@@ -579,7 +591,11 @@ function ProductScreens() {
         aria-labelledby={`screen-tab-${screen.id}`}
         className="mk-screens-panel"
       >
-        <div className="mk-screens-text" key={screen.id}>
+        <div
+          className="mk-screens-text mk-tab-enter"
+          data-direction={direction < 0 ? "back" : "forward"}
+          key={screen.id}
+        >
           <h3>{screen.title}</h3>
           <p>{screen.text}</p>
           <a className="mk-text-link" href={siteUrl(screen.path)}>
@@ -588,6 +604,8 @@ function ProductScreens() {
         </div>
         <img
           key={screen.image}
+          className="mk-tab-enter"
+          data-direction={direction < 0 ? "back" : "forward"}
           src={siteUrl(`screens/${screen.image}.jpg`)}
           alt={screen.alt}
           width={1200}
@@ -809,6 +827,8 @@ const featureTabs = [
 
 function FeatureTabs() {
   const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const { list, indicator } = useTabIndicator(active);
   const feature = featureTabs[active];
 
   return (
@@ -819,7 +839,13 @@ function FeatureTabs() {
     >
       <div className="mk-screens-head">
         <h2 id="features-title">Попробуйте, как это работает</h2>
-        <div role="tablist" aria-label="Возможности Tapme">
+        <div
+          ref={list}
+          role="tablist"
+          aria-label="Возможности Tapme"
+          className="mk-tabs"
+        >
+          {indicator}
           {featureTabs.map(({ id, tab }, index) => (
             <button
               key={id}
@@ -828,7 +854,10 @@ function FeatureTabs() {
               id={`feature-tab-${id}`}
               aria-selected={index === active}
               aria-controls="feature-panel"
-              onClick={() => setActive(index)}
+              onClick={() => {
+                setDirection(index - active);
+                setActive(index);
+              }}
             >
               {tab}
             </button>
@@ -839,32 +868,34 @@ function FeatureTabs() {
         id="feature-panel"
         role="tabpanel"
         aria-labelledby={`feature-tab-${feature.id}`}
-        className="mk-feature-panel"
-        key={feature.id}
       >
-        <p>
-          {feature.line}{" "}
-          <a className="mk-text-link" href={siteUrl(feature.path)}>
-            Подробнее <ArrowRight size={17} aria-hidden="true" />
-          </a>
-        </p>
-        {feature.id === "chats" && <InboxDemo waitlistHref="#waitlist" />}
-        {feature.id === "orders" && <AutofillDemo />}
-        {feature.id === "reminders" && <TemplateDemo />}
-        {feature.id === "delivery" && (
-          <figure className="mk-feature-screen">
-            <img
-              src={siteUrl("screens/deliveries.jpg")}
-              alt="Экран доставки Tapme Flowers: заказы по окнам и маршруты курьеров"
-              width={1200}
-              height={718}
-              loading="lazy"
-            />
-            <figcaption>
-              Настоящий экран Tapme Flowers с демонстрационными данными.
-            </figcaption>
-          </figure>
-        )}
+        <TabStage id={feature.id} direction={direction}>
+          <div className="mk-feature-panel">
+            <p>
+              {feature.line}{" "}
+              <a className="mk-text-link" href={siteUrl(feature.path)}>
+                Подробнее <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </p>
+            {feature.id === "chats" && <InboxDemo waitlistHref="#waitlist" />}
+            {feature.id === "orders" && <AutofillDemo />}
+            {feature.id === "reminders" && <TemplateDemo />}
+            {feature.id === "delivery" && (
+              <figure className="mk-feature-screen">
+                <img
+                  src={siteUrl("screens/deliveries.jpg")}
+                  alt="Экран доставки Tapme Flowers: заказы по окнам и маршруты курьеров"
+                  width={1200}
+                  height={718}
+                  loading="lazy"
+                />
+                <figcaption>
+                  Настоящий экран Tapme Flowers с демонстрационными данными.
+                </figcaption>
+              </figure>
+            )}
+          </div>
+        </TabStage>
       </div>
     </section>
   );
