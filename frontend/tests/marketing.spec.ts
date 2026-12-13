@@ -20,11 +20,16 @@ test("opens marketing for anonymous visitors and preserves the CRM entry", async
   await expect(waitlist).toHaveAttribute("action", /docs\.google\.com\/forms/);
   await expect(waitlist).toHaveAttribute("target", "_blank");
 
-  // Tabs swap the real CRM screen and its caption.
+  // The main site sends florists to the Tapme Flowers page with its real CRM screens.
+  await page.getByRole("link", { name: "Открыть Tapme Flowers" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "до вручённого букета",
+  );
   await page.getByRole("tab", { name: "Доставка" }).click();
   await expect(
     page.getByRole("img", { name: /Экран доставки Tapme Flowers/ }),
   ).toBeVisible();
+  await page.goto("/");
 
   const navigation = page.getByRole("navigation", {
     name: "Основная навигация",

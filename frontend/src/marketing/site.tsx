@@ -74,6 +74,7 @@ const navigation = [
 ];
 
 const titles: Record<string, string> = {
+  flowers: "Tapme Flowers — CRM для цветочного магазина",
   product: "Возможности",
   solutions: "Решения",
   company: "О компании",
@@ -248,7 +249,10 @@ function Header({ path }: { path: string }) {
               </div>
             );
           })}
-          <SiteLink link={{ path: "demo", label: "Демо" }} current={path} />
+          <SiteLink
+            link={{ path: "flowers", label: "Tapme Flowers" }}
+            current={path}
+          />
           <SiteLink link={{ path: "faq", label: "Вопросы" }} current={path} />
           <a className="mk-mobile-demo" href={siteUrl("demo")}>
             Попробовать демо
@@ -372,7 +376,7 @@ function FAQ({ limit = questions.length }: { limit?: number }) {
 
 // With the Google Form entry ids set, the answer is sent from the page and lands in the
 // form's response sheet. Without them (or without JavaScript) the form opens Google Forms.
-function WaitlistForm({ id }: { id?: string }) {
+function WaitlistForm({ id, flowers }: { id?: string; flowers?: boolean }) {
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const inPage = Boolean(waitlist.shopEntry && waitlist.phoneEntry);
 
@@ -419,11 +423,25 @@ function WaitlistForm({ id }: { id?: string }) {
       <input
         type="text"
         name={waitlist.shopEntry || undefined}
-        aria-label="Название магазина"
-        placeholder="Название магазина"
+        aria-label={flowers ? "Название магазина" : "Название компании"}
+        placeholder={flowers ? "Название магазина" : "Название компании"}
         autoComplete="organization"
         required={inPage}
       />
+      {flowers ? (
+        <input
+          type="hidden"
+          name={waitlist.businessEntry || undefined}
+          value="Цветы"
+        />
+      ) : (
+        <input
+          type="text"
+          name={waitlist.businessEntry || undefined}
+          aria-label="Чем вы занимаетесь"
+          placeholder="Чем вы занимаетесь"
+        />
+      )}
       <input
         type="tel"
         name={waitlist.phoneEntry || undefined}
@@ -448,17 +466,18 @@ function WaitlistNote() {
   );
 }
 
-function CTA() {
+function CTA({ flowers }: { flowers?: boolean }) {
   return (
     <section className="mk-wrap mk-section">
       <div className="mk-cta">
         <span className="mk-kicker">Лист ожидания</span>
-        <h2>{waitlist.offer}</h2>
+        <h2>{flowers ? waitlist.flowersOffer : waitlist.offer}</h2>
         <p>
-          Успейте до главных дней года: 14 февраля и 8 Марта. Подключим WhatsApp
-          и Instagram и настроим CRM вместе с вами.
+          {flowers
+            ? "Успейте до главных дней года: 14 февраля и 8 Марта. Подключим WhatsApp и Instagram и настроим CRM вместе с вами."
+            : "Расскажите, как вы принимаете заказы. Подключим WhatsApp и Instagram и соберём Tapme под ваш бизнес."}
         </p>
-        <WaitlistForm />
+        <WaitlistForm flowers={flowers} />
         <WaitlistNote />
       </div>
     </section>
@@ -606,49 +625,141 @@ function Channels() {
   );
 }
 
-function Home() {
+function Hero({ flowers }: { flowers?: boolean }) {
   return (
-    <>
-      <section className="mk-hero">
-        <div className="mk-wrap">
-          <span className="mk-offer">
-            <i className="mk-kicker-dot" aria-hidden="true" /> {waitlist.offer}
-          </span>
+    <section className="mk-hero">
+      <div className="mk-wrap">
+        <span className="mk-offer">
+          <i className="mk-kicker-dot" aria-hidden="true" />{" "}
+          {flowers ? waitlist.flowersOffer : waitlist.offer}
+        </span>
+        {flowers ? (
+          <h1>
+            От сообщения <em>до вручённого</em> букета
+          </h1>
+        ) : (
           <h1>
             От сообщения <em>до выполненного</em> заказа
           </h1>
-          <p>
-            Tapme собирает переписку из WhatsApp и Instagram, заказы и доставку
-            в одной CRM. Подключим и настроим сами.
-          </p>
-          <WaitlistForm id="waitlist" />
-          <WaitlistNote />
-          <Channels />
+        )}
+        <p>
+          {flowers
+            ? "Tapme Flowers — CRM для цветочного магазина: переписка из WhatsApp и Instagram, заказы, флористы и доставка. Подключим и настроим сами."
+            : "Tapme собирает переписку из WhatsApp и Instagram, заказы и клиентов в одной CRM. Настраиваем её под то, как работает ваш бизнес."}
+        </p>
+        <WaitlistForm id="waitlist" flowers={flowers} />
+        <WaitlistNote />
+        <Channels />
+        <figure className="mk-hero-screen">
           <img
-            className="mk-hero-screen"
             src={siteUrl("screens/orders.jpg")}
             alt="Экран заказов Tapme Flowers с демонстрационными данными"
             width={1440}
             height={900}
           />
-        </div>
-      </section>
+          {!flowers && <figcaption>Пример: Tapme Flowers</figcaption>}
+        </figure>
+      </div>
+    </section>
+  );
+}
+
+function Trust() {
+  return (
+    <ul className="mk-trust" aria-label="Данные и безопасность">
+      <li>
+        <strong>Официальные API Meta.</strong> Магазин сам подключает WhatsApp и
+        Instagram.
+      </li>
+      <li>
+        <strong>Данные в ЕС.</strong> Не продаём и не используем для рекламы.{" "}
+        <a href={siteUrl("privacy")}>Политика</a>
+      </li>
+      <li>
+        <strong>Удаление по запросу</strong> за 30 дней.{" "}
+        <a href={siteUrl("data-deletion")}>Как это сделать</a>
+      </li>
+    </ul>
+  );
+}
+
+function Flowers() {
+  return (
+    <>
+      <Hero flowers />
       <div className="mk-wrap">
         <ProductScreens />
-        <ul className="mk-trust" aria-label="Данные и безопасность">
-          <li>
-            <strong>Официальные API Meta.</strong> Магазин сам подключает
-            WhatsApp и Instagram.
-          </li>
-          <li>
-            <strong>Данные в ЕС.</strong> Не продаём и не используем для
-            рекламы. <a href={siteUrl("privacy")}>Политика</a>
-          </li>
-          <li>
-            <strong>Удаление по запросу</strong> за 30 дней.{" "}
-            <a href={siteUrl("data-deletion")}>Как это сделать</a>
-          </li>
-        </ul>
+        <p className="mk-screens-more">
+          <a className="mk-btn mk-btn-light" href={siteUrl("demo")}>
+            Попробовать демо без регистрации
+          </a>
+        </p>
+        <Trust />
+      </div>
+      <CTA flowers />
+    </>
+  );
+}
+
+function Home() {
+  return (
+    <>
+      <Hero />
+      <div className="mk-wrap">
+        <section
+          id="products"
+          className="mk-tailor"
+          aria-labelledby="tailor-title"
+        >
+          <div className="mk-tailor-head">
+            <h2 id="tailor-title">Соберём Tapme под ваш бизнес</h2>
+            <p>
+              В основе одна система: переписка, заказы и клиенты. Этапы заказа,
+              карточки и напоминания мы настраиваем под то, как работаете именно
+              вы.
+            </p>
+          </div>
+          <div className="mk-products">
+            <article className="mk-product is-ready">
+              <span className="mk-status">Уже работает</span>
+              <h3>Tapme Flowers</h3>
+              <p>
+                Для цветочных магазинов: состав букета, флорист, окна доставки и
+                напоминания о важных датах клиентов.
+              </p>
+              <a className="mk-btn mk-btn-dark" href={siteUrl("flowers")}>
+                Открыть Tapme Flowers{" "}
+                <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </article>
+            <article className="mk-product">
+              <span className="mk-status">Под заказ</span>
+              <h3>Tapme для вашего бизнеса</h3>
+              <p>
+                Торты, подарки, салон, сервис или мастерская. Расскажите, как вы
+                принимаете заказы в переписке, и мы соберём версию под вас.
+              </p>
+              <a className="mk-btn mk-btn-light" href="#waitlist">
+                Обсудить свою версию
+              </a>
+            </article>
+          </div>
+          <ol className="mk-tailor-steps">
+            <li>
+              <strong>Вы рассказываете,</strong> как сейчас идёт заказ: от
+              первого сообщения до выдачи.
+            </li>
+            <li>
+              <strong>Мы настраиваем</strong> этапы, карточку заказа и роли
+              команды под ваш процесс.
+            </li>
+            <li>
+              <strong>Запускаем вместе:</strong> подключаем WhatsApp и Instagram
+              и обучаем сотрудников.
+            </li>
+          </ol>
+        </section>
+        <Trust />
       </div>
       <section
         className="mk-wrap mk-section mk-faq-section mk-faq-home"
@@ -866,6 +977,7 @@ function Subpage({ path }: { path: string }) {
     );
   }
 
+  if (path === "flowers") return <Flowers />;
   if (path === "demo")
     return (
       <>

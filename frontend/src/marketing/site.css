@@ -427,11 +427,21 @@
     align-self: center;
     width: 150%;
     max-width: none;
+    margin: 0;
+  }
+  .mk-hero-screen img {
+    display: block;
+    width: 100%;
     height: auto;
     border-radius: 16px;
     box-shadow:
       0 0 0 1px var(--mk-line),
       var(--mk-overlay-shadow);
+  }
+  .mk-hero-screen figcaption {
+    margin-top: 10px;
+    color: var(--mk-muted);
+    font-size: 13px;
   }
 }
 .mk-offer {
@@ -500,6 +510,9 @@
   background: #fbf3ea;
   color: var(--mk-ink);
   font: inherit;
+}
+.mk-hero .mk-waitlist input {
+  flex-basis: 170px;
 }
 .mk-waitlist input::placeholder {
   color: var(--mk-muted);
@@ -762,8 +775,68 @@
 }
 .mk-products {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+/* Products: one ready product and a version built around the visitor's business. */
+.mk-tailor {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.mk-tailor-head {
+  max-width: 700px;
+}
+.mk .mk-tailor h2 {
+  margin: 0 0 12px;
+  font-size: clamp(24px, 3.2vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.mk-tailor-head p {
+  margin: 0;
+  color: var(--mk-body);
+  font-size: 17px;
+}
+.mk-tailor .mk-product {
+  background: linear-gradient(135deg, #fde3d5, #f3e6d8);
+}
+.mk-tailor .mk-product.is-ready {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--mk-line);
+}
+.mk-tailor .mk-product p {
+  flex: 1;
+}
+.mk-tailor-steps {
+  list-style: none;
+  counter-reset: tailor;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px 32px;
+  margin: 0;
+  padding: 0;
+  color: var(--mk-body);
+  font-size: 15px;
+}
+.mk-tailor-steps li {
+  counter-increment: tailor;
+  padding-top: 14px;
+  border-top: 1px solid var(--mk-line);
+}
+.mk-tailor-steps li::before {
+  display: block;
+  margin-bottom: 4px;
+  content: counter(tailor, decimal-leading-zero);
+  color: var(--mk-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.mk-tailor-steps strong {
+  color: var(--mk-ink);
+}
+.mk .mk-screens-more {
+  margin: 20px 0 0;
 }
 .mk-product {
   display: flex;
