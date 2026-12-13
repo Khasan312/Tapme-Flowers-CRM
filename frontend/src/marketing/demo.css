@@ -1,4 +1,9 @@
+/* The window inside is the Tapme Flowers CRM as it looks today, so it keeps
+   the CRM's own colours. Only the frame around it follows the site. */
 .mk-demo {
+  --mk-green: #0f2a22;
+  --mk-purple: #6b3fa0;
+  --mk-lilac: #f0eaf9;
   max-width: 1010px;
   margin-inline: auto;
 }
@@ -13,27 +18,26 @@
   margin-bottom: 13px;
 }
 .mk-demo-tabs button {
-  min-height: 42px;
+  min-height: 44px;
+  border: 0;
   border-radius: 999px;
-  background: #ffffffc9;
-  color: var(--mk-muted);
-  border-color: var(--mk-line);
-  padding: 7px 14px;
-  font-size: 13px;
+  background: var(--mk-sunken);
+  color: var(--mk-ink);
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
 }
-.mk-demo-tabs button:hover,
+.mk-demo-tabs button:hover {
+  background: #14121a17;
+}
 .mk-demo-tabs button[aria-pressed="true"] {
-  background: var(--mk-lilac);
-  color: #523078;
-  border-color: #ddcce9;
+  background: var(--mk-ink);
+  color: #fff;
 }
 .mk-demo-backdrop {
   padding: clamp(14px, 3.1vw, 40px);
-  border-radius: 25px;
-  background:
-    radial-gradient(ellipse at 100% 0, #ebdbf9, transparent 72%),
-    radial-gradient(ellipse at 0 100%, #d6e6cb, transparent 77%), #e8eee2;
-  border: 1px solid #e1e5dc;
+  border-radius: 22px;
+  background: var(--mk-tile);
 }
 .mk-demo-window {
   min-height: 352px;
@@ -41,10 +45,8 @@
   grid-template-columns: 184px minmax(0, 1fr);
   background: white;
   text-align: left;
-  border-radius: 15px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 14px 45px #0f2a2224;
-  border: 1px solid #fff;
 }
 .mk-demo-rail {
   display: flex;
@@ -234,14 +236,14 @@
   align-items: center;
   gap: 7px;
   color: var(--mk-muted);
-  font-size: 12px;
-  margin-top: 13px;
+  font-size: 13px;
+  margin-top: 14px;
 }
 .mk-demo-caption span {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #79609b;
+  background: var(--mk-accent);
 }
 .mk-demo-sheet {
   padding: clamp(13px, 3vw, 30px);

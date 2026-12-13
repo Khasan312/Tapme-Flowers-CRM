@@ -16,7 +16,6 @@ import {
   MessageCircle,
   Play,
   Plus,
-  Sparkles,
   Store,
   Truck,
   X,
@@ -35,6 +34,11 @@ import {
 import { ProductDemo } from "./demo";
 import { legalDocuments } from "./legal";
 import { siteUrl } from "./routes";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/literata/700.css";
+import "@fontsource/literata/700-italic.css";
 import "./site.css";
 import "./demo.css";
 
@@ -102,8 +106,11 @@ function SiteLink({ link, current }: { link: Link; current?: string }) {
 function Logo() {
   return (
     <a className="mk-logo" href={siteUrl()} aria-label="Tapme, главная">
-      <BrandBadge className="mk-logo-mark" size={34} />
-      <span>tapme</span>
+      <img
+        className="mk-logo-word"
+        src={siteUrl("brand/tapme-wordmark.svg")}
+        alt="tapme"
+      />
     </a>
   );
 }
@@ -364,30 +371,11 @@ function FAQ({ limit = questions.length }: { limit?: number }) {
   );
 }
 
-function CTA({ animated = false }: { animated?: boolean }) {
-  const panel = useRef<HTMLDivElement>(null);
-  const [inView, setInView] = useState(false);
-
-  useEffect(() => {
-    const element = panel.current;
-    if (!animated || !element) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      setInView(entry.isIntersecting);
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [animated]);
-
+function CTA() {
   return (
     <section className="mk-wrap mk-section">
-      <div
-        ref={panel}
-        className={`mk-cta${animated ? " is-animated" : ""}${inView ? " is-in-view" : ""}`}
-      >
-        <span className="mk-kicker">
-          <BrandBadge size={15} /> TAPME
-        </span>
+      <div className="mk-cta">
+        <span className="mk-kicker">Tapme</span>
         <h2>Посмотрите, как сообщение становится заказом</h2>
         <p>
           Попробуйте демо или напишите нам. Поможем подключить каналы и
@@ -507,8 +495,8 @@ function Home() {
       <section className="mk-hero">
         <div className="mk-wrap">
           <span className="mk-kicker">
-            <Sparkles size={15} aria-hidden="true" /> ПЕРЕПИСКА И ЗАКАЗЫ В ОДНОМ
-            МЕСТЕ
+            <i className="mk-kicker-dot" aria-hidden="true" /> Переписка и
+            заказы в одном месте
           </span>
           <h1>
             От сообщения
@@ -698,7 +686,7 @@ function Home() {
           <ArrowUpRight size={18} aria-hidden="true" />
         </a>
       </section>
-      <CTA animated />
+      <CTA />
     </>
   );
 }
