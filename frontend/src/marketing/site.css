@@ -444,6 +444,156 @@
     font-size: 13px;
   }
 }
+/* Main-site hero visual: three channels feeding one Tapme inbox. */
+.mk-inbox {
+  width: 100%;
+  max-width: 520px;
+  margin: 8px 0 0;
+}
+.mk-inbox-sources {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  color: var(--mk-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+.mk-inbox-sources li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 6px 12px;
+  border-radius: 18px;
+  background: #fff;
+  text-align: center;
+}
+.mk-inbox-sources img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+.mk-inbox-sources small {
+  color: var(--mk-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* Three stems joined by one bar, then a single stem into the inbox. */
+.mk-inbox-join {
+  height: 34px;
+  margin-inline: calc(100% / 6);
+  border: 2px solid var(--mk-accent);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(var(--mk-accent), var(--mk-accent)) 50% 0 / 2px
+    100% no-repeat;
+}
+.mk-inbox-card {
+  position: relative;
+  margin-top: 16px;
+  padding: 8px 18px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: var(--mk-overlay-shadow);
+}
+.mk-inbox-card::before {
+  position: absolute;
+  top: -16px;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 16px;
+  background: var(--mk-accent);
+  content: "";
+}
+.mk-inbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  color: var(--mk-ink);
+  font-size: 15px;
+}
+.mk-inbox-head span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mk-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mk-inbox-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mk-inbox-card li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--mk-line);
+  font-size: 14px;
+}
+.mk-inbox-card li > img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+.mk-inbox-card li strong,
+.mk-inbox-card li span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mk-inbox-card li strong {
+  color: var(--mk-ink);
+}
+.mk-inbox-card li span {
+  color: var(--mk-muted);
+}
+.mk-inbox-card li > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.mk-inbox-card time {
+  color: var(--mk-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.mk-inbox-card b {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--mk-tile);
+  color: var(--mk-body);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.mk-inbox-card b[data-tag="Оплачен"] {
+  background: var(--mk-success-wash);
+  color: var(--mk-success-ink);
+}
+.mk-inbox figcaption {
+  margin-top: 10px;
+  color: var(--mk-muted);
+  font-size: 13px;
+}
+@media (min-width: 1040px) {
+  .mk-hero .mk-wrap > .mk-inbox {
+    grid-column: 2;
+    grid-row: 1 / span 6;
+    align-self: center;
+    justify-self: end;
+    margin: 0;
+  }
+}
 .mk-offer {
   display: inline-flex;
   align-items: center;
@@ -512,7 +662,7 @@
   font: inherit;
 }
 .mk-hero .mk-waitlist input {
-  flex-basis: 170px;
+  flex-basis: 200px;
 }
 .mk-waitlist input::placeholder {
   color: var(--mk-muted);

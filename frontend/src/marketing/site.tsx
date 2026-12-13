@@ -625,6 +625,77 @@ function Channels() {
   );
 }
 
+// Fictional conversations from different trades: the main site is not about one business.
+const inbox = [
+  {
+    channel: "whatsapp",
+    name: "Айдана",
+    text: "Можно заказать торт на субботу к 12:00?",
+    time: "10:42",
+    tag: "Новый заказ",
+  },
+  {
+    channel: "instagram",
+    name: "Данияр",
+    text: "Сколько стоит доставка сегодня?",
+    time: "10:40",
+    tag: "Ждёт ответа",
+  },
+  {
+    channel: "whatsapp",
+    name: "Алина",
+    text: "Оплатила, чек отправила",
+    time: "10:31",
+    tag: "Оплачен",
+  },
+  {
+    channel: "instagram",
+    name: "Тимур",
+    text: "Хочу записаться на завтра, 15:00",
+    time: "10:18",
+    tag: "Новый заказ",
+  },
+];
+
+function Inbox() {
+  return (
+    <figure className="mk-inbox">
+      <ul className="mk-inbox-sources" aria-label="Каналы">
+        {channels.map(({ id, name, soon }) => (
+          <li key={id}>
+            <img src={channelLogo(id)} alt="" />
+            {name}
+            {soon && <small>скоро</small>}
+          </li>
+        ))}
+      </ul>
+      <div className="mk-inbox-join" aria-hidden="true" />
+      <div className="mk-inbox-card">
+        <div className="mk-inbox-head">
+          <strong>Все чаты в Tapme</strong>
+          <span>4 новых</span>
+        </div>
+        <ul>
+          {inbox.map(({ channel, name, text, time, tag }) => (
+            <li key={name}>
+              <img src={channelLogo(channel)} alt="" />
+              <div>
+                <strong>{name}</strong>
+                <span>{text}</span>
+              </div>
+              <div>
+                <time>{time}</time>
+                <b data-tag={tag}>{tag}</b>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <figcaption>Пример с вымышленными данными</figcaption>
+    </figure>
+  );
+}
+
 function Hero({ flowers }: { flowers?: boolean }) {
   return (
     <section className="mk-hero">
@@ -649,16 +720,21 @@ function Hero({ flowers }: { flowers?: boolean }) {
         </p>
         <WaitlistForm id="waitlist" flowers={flowers} />
         <WaitlistNote />
-        <Channels />
-        <figure className="mk-hero-screen">
-          <img
-            src={siteUrl("screens/orders.jpg")}
-            alt="Экран заказов Tapme Flowers с демонстрационными данными"
-            width={1440}
-            height={900}
-          />
-          {!flowers && <figcaption>Пример: Tapme Flowers</figcaption>}
-        </figure>
+        {flowers ? (
+          <>
+            <Channels />
+            <figure className="mk-hero-screen">
+              <img
+                src={siteUrl("screens/orders.jpg")}
+                alt="Экран заказов Tapme Flowers с демонстрационными данными"
+                width={1440}
+                height={900}
+              />
+            </figure>
+          </>
+        ) : (
+          <Inbox />
+        )}
       </div>
     </section>
   );
