@@ -926,7 +926,10 @@ function Home() {
             <article className="mk-product">
               <span className="mk-status">Под заказ</span>
               <h3>Tapme для вашего бизнеса</h3>
-              <p>Торты, подарки, салон, сервис: настроим этапы под вас.</p>
+              <p>
+                Торты, салон, одежда, еда, автосервис, мебель: настроим этапы
+                под вас.
+              </p>
               <a className="mk-btn mk-btn-light" href="#waitlist">
                 Обсудить свою версию
               </a>
