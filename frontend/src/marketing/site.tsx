@@ -286,6 +286,14 @@ function Header({ path }: { path: string }) {
   );
 }
 
+const footerLinks = [
+  { path: "product", label: "Возможности" },
+  { path: "demo", label: "Интерактивное демо" },
+  { path: "faq", label: "Частые вопросы" },
+  { path: "support", label: "Поддержка" },
+  { path: "company", label: "О Tapme" },
+];
+
 function Footer() {
   return (
     <footer className="mk-footer">
@@ -298,18 +306,11 @@ function Footer() {
               пространстве.
             </p>
           </div>
-          {navigation.map(({ label, links }) => (
-            <div key={label}>
-              <h2>{label}</h2>
-              <ul>
-                {links.map((link) => (
-                  <li key={link.path}>
-                    <SiteLink link={link} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <nav className="mk-footer-links" aria-label="Разделы сайта">
+            {footerLinks.map((link) => (
+              <SiteLink key={link.path} link={link} />
+            ))}
+          </nav>
         </div>
         <div className="mk-footer-bottom">
           <span>
@@ -547,23 +548,28 @@ function Home() {
           <WaitlistForm id="waitlist" />
           <WaitlistNote />
           <Channels />
+          <img
+            className="mk-hero-screen"
+            src={siteUrl("screens/orders.jpg")}
+            alt="Экран заказов Tapme Flowers с демонстрационными данными"
+            width={1440}
+            height={900}
+          />
         </div>
       </section>
       <div className="mk-wrap">
         <OrderFlow />
         <ul className="mk-trust" aria-label="Данные и безопасность">
           <li>
-            <strong>Официальные API Meta</strong>
-            Магазин сам подключает WhatsApp и Instagram через платформу Meta.
+            <strong>Официальные API Meta.</strong> Магазин сам подключает
+            WhatsApp и Instagram.
           </li>
           <li>
-            <strong>Данные хранятся в ЕС</strong>
-            Переписку не продаём и не используем для рекламы и обучения ИИ.{" "}
-            <a href={siteUrl("privacy")}>Политика конфиденциальности</a>
+            <strong>Данные в ЕС.</strong> Не продаём и не используем для
+            рекламы. <a href={siteUrl("privacy")}>Политика</a>
           </li>
           <li>
-            <strong>Удаление по запросу</strong>
-            Удаляем данные в течение 30 дней.{" "}
+            <strong>Удаление по запросу</strong> за 30 дней.{" "}
             <a href={siteUrl("data-deletion")}>Как это сделать</a>
           </li>
         </ul>
