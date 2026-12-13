@@ -24,11 +24,8 @@ test("opens marketing for anonymous visitors and preserves the CRM entry", async
   await page.getByLabel("Название компании").first().fill("Тестовая кофейня");
   await page.getByLabel("Чем вы занимаетесь").first().fill("Кофе");
   await page.getByLabel("Номер WhatsApp").first().fill("+996 555 000 000");
-  await page
-    .getByRole("button", { name: "Встать в лист ожидания" })
-    .first()
-    .click();
-  await expect(page.getByText("Спасибо, вы в листе ожидания")).toBeVisible();
+  await page.getByRole("button", { name: "Связаться с нами" }).first().click();
+  await expect(page.getByText("Спасибо, заявка у нас")).toBeVisible();
   expect(posted).toContain("entry.1405742615=%2B996+555+000+000");
 
   // The main site sends florists to the Tapme Flowers page with its real CRM screens.

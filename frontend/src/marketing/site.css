@@ -985,8 +985,31 @@
 .mk-tailor-steps strong {
   color: var(--mk-ink);
 }
-.mk .mk-screens-more {
-  margin: 20px 0 0;
+/* Demo invitation: a full-width band so it can't be missed. */
+.mk-demo-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-top: 20px;
+  padding: clamp(18px, 3vw, 28px) clamp(18px, 3vw, 32px);
+  border-radius: 22px;
+  background: var(--mk-ink);
+  color: #fff;
+}
+.mk-demo-cta strong {
+  display: block;
+  font-family: var(--mk-display);
+  font-size: clamp(18px, 2.2vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.mk-demo-cta span {
+  display: block;
+  margin-top: 6px;
+  color: #e9ddd6;
+  font-size: 15px;
 }
 .mk-product {
   display: flex;
@@ -1030,30 +1053,6 @@
 }
 .mk-steps-demo {
   margin-top: clamp(32px, 5vw, 56px);
-}
-.mk-demo-next {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px 32px;
-  margin-top: clamp(32px, 5vw, 56px);
-  padding: clamp(22px, 4vw, 36px);
-  border-radius: 22px;
-  background: var(--mk-panel);
-}
-.mk-demo-next h2 {
-  margin: 0 0 8px;
-  font-size: clamp(24px, 3vw, 32px);
-  letter-spacing: -0.035em;
-}
-.mk-demo-next p {
-  max-width: 520px;
-  color: var(--mk-body);
-  font-size: 16px;
-}
-.mk-demo-next .mk-actions {
-  margin-top: 0;
 }
 .mk-channel-cards {
   display: grid;

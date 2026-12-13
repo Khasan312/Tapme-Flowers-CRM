@@ -29,7 +29,7 @@ import {
   waitlist,
 } from "./content";
 import { legalDocuments } from "./legal";
-import { AutofillDemo, InboxDemo } from "./play";
+import { AutofillDemo, InboxDemo, TemplateDemo } from "./play";
 import { siteUrl } from "./routes";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
@@ -265,7 +265,7 @@ function Header({ path }: { path: string }) {
             className="mk-btn mk-btn-dark mk-header-demo"
             href={`${siteUrl()}#waitlist`}
           >
-            В лист ожидания
+            Связаться с нами
           </a>
           <button
             className="mk-menu-toggle"
@@ -382,8 +382,7 @@ function WaitlistForm({ id, flowers }: { id?: string; flowers?: boolean }) {
   if (state === "sent") {
     return (
       <p id={id} className="mk-waitlist-done" role="status">
-        Спасибо, вы в листе ожидания. Напишем в WhatsApp, когда подойдёт ваша
-        очередь.
+        Спасибо, заявка у нас. Напишем вам в WhatsApp в ближайшее время.
       </p>
     );
   }
@@ -450,7 +449,7 @@ function WaitlistForm({ id, flowers }: { id?: string; flowers?: boolean }) {
         required={inPage}
       />
       <button type="submit" disabled={state === "sending"}>
-        {state === "sending" ? "Отправляем…" : "Встать в лист ожидания"}
+        {state === "sending" ? "Отправляем…" : "Связаться с нами"}
       </button>
     </form>
   );
@@ -459,8 +458,8 @@ function WaitlistForm({ id, flowers }: { id?: string; flowers?: boolean }) {
 function WaitlistNote() {
   return (
     <p className="mk-waitlist-note">
-      Напишем в WhatsApp, когда подойдёт ваша очередь. Отправляя форму, вы
-      принимаете <a href={siteUrl("privacy")}>политику конфиденциальности</a>.
+      Напишем вам в WhatsApp. Отправляя форму, вы принимаете{" "}
+      <a href={siteUrl("privacy")}>политику конфиденциальности</a>.
     </p>
   );
 }
@@ -469,7 +468,7 @@ function CTA({ flowers }: { flowers?: boolean }) {
   return (
     <section className="mk-wrap mk-section">
       <div className="mk-cta">
-        <span className="mk-kicker">Лист ожидания</span>
+        <span className="mk-kicker">Связаться с нами</span>
         <h2>{flowers ? waitlist.flowersOffer : waitlist.offer}</h2>
         <p>
           {flowers
@@ -580,7 +579,7 @@ function ProductScreens() {
         aria-labelledby={`screen-tab-${screen.id}`}
         className="mk-screens-panel"
       >
-        <div className="mk-screens-text">
+        <div className="mk-screens-text" key={screen.id}>
           <h3>{screen.title}</h3>
           <p>{screen.text}</p>
           <a className="mk-text-link" href={siteUrl(screen.path)}>
@@ -761,11 +760,18 @@ function Flowers() {
       <Hero flowers />
       <div className="mk-wrap">
         <ProductScreens />
-        <p className="mk-screens-more">
-          <a className="mk-btn mk-btn-light" href={siteUrl("demo")}>
-            Попробовать демо без регистрации
+        <div className="mk-demo-cta">
+          <div>
+            <strong>Попробуйте сами, без регистрации</strong>
+            <span>
+              Ответьте клиенту, соберите заказ и передайте его флористу. Две
+              минуты.
+            </span>
+          </div>
+          <a className="mk-btn mk-btn-dark" href={siteUrl("demo")}>
+            Открыть демо <ArrowRight size={17} aria-hidden="true" />
           </a>
-        </p>
+        </div>
         <Trust />
       </div>
       <CTA flowers />
@@ -1014,6 +1020,97 @@ function Subpage({ path }: { path: string }) {
           </div>
         </section>
         <CTA />
+      </>
+    );
+
+  if (path === "product/customers")
+    return (
+      <>
+        <Intro
+          kicker="ПРОДУКТ"
+          title="Клиенты и напоминания"
+          description="CRM помнит даты и покупки каждого клиента и подсказывает, кому написать сегодня. Текст сообщения ваш."
+        />
+        <section className="mk-wrap mk-page-demo">
+          <TemplateDemo />
+          <div className="mk-page-block">
+            <h2>Зачем это нужно</h2>
+            <ul className="mk-page-facts">
+              <li>
+                <strong>Повод повторяется каждый год</strong>
+                День рождения мамы, годовщина, 8 Марта. Клиент, которому
+                напомнили вовремя, заказывает у вас, а не ищет магазин заново.
+              </li>
+              <li>
+                <strong>Постоянный клиент дешевле нового</strong>
+                Написать тому, кто уже покупал, ничего не стоит. Нового клиента
+                приходится привлекать рекламой.
+              </li>
+              <li>
+                <strong>Память магазина, а не одного сотрудника</strong>
+                Даты и предпочтения хранятся в CRM и не уходят вместе с
+                менеджером или его телефоном.
+              </li>
+            </ul>
+          </div>
+          <div className="mk-page-block">
+            <h2>Свои шаблоны</h2>
+            <ul className="mk-page-facts">
+              <li>
+                <strong>Сценарий = когда написать + что написать</strong>
+                Важная дата, долгая пауза в заказах, сообщение после доставки.
+                Можно добавить свой сценарий.
+              </li>
+              <li>
+                <strong>Текст под ваш голос</strong>
+                Напишите шаблон своими словами. Имя, повод, получатель, состав,
+                дата и сумма подставятся сами.
+              </li>
+              <li>
+                <strong>Проверка перед запуском</strong>
+                Отправьте тест себе в WhatsApp и посмотрите, как выглядит
+                сообщение.
+              </li>
+              <li>
+                <strong>Шаблоны для всей команды</strong>
+                Сохранённые тексты доступны сотрудникам магазина. Менять
+                сценарии может владелец.
+              </li>
+            </ul>
+          </div>
+          <div className="mk-page-block">
+            <h2>Напоминания без спама</h2>
+            <ul className="mk-page-facts">
+              <li>
+                <strong>Только с согласием клиента</strong>
+                Напоминания идут тем, кто разрешил себе писать.
+              </li>
+              <li>
+                <strong>Пауза между сообщениями</strong>
+                Вы задаёте минимум дней между сообщениями одному клиенту и лимит
+                новых напоминаний в день.
+              </li>
+              <li>
+                <strong>Пауза при жалобе</strong>
+                Если у клиента открыта жалоба, напоминания ему не готовятся.
+              </li>
+              <li>
+                <strong>Отправляет человек</strong>
+                CRM готовит текст и список на сегодня. Сотрудник проверяет и
+                отправляет сообщение сам.
+              </li>
+            </ul>
+            <img
+              className="mk-page-screen"
+              src={siteUrl("screens/reminders.jpg")}
+              alt="Экран напоминаний Tapme Flowers: кому написать сегодня по важным датам"
+              width={1200}
+              height={718}
+              loading="lazy"
+            />
+          </div>
+        </section>
+        <CTA flowers />
       </>
     );
 

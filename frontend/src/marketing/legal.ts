@@ -36,7 +36,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         title: "Цели обработки",
         paragraphs: [
-          "Лист ожидания на сайте: название компании, сфера деятельности и номер WhatsApp, которые вы оставляете в форме, используются только чтобы связаться с вами о подключении. Форма работает на Google Forms, ответы хранятся в аккаунте Google владельца сервиса. Удалить заявку можно по запросу.",
+          "Форма связи на сайте: название компании, сфера деятельности и номер WhatsApp, которые вы оставляете в форме, используются только чтобы связаться с вами о подключении. Форма работает на Google Forms, ответы хранятся в аккаунте Google владельца сервиса. Удалить заявку можно по запросу.",
           "Данные используются для входа и управления доступом, обработки заказов, работы с оплатой и доставкой, ведения переписки и истории, настройки напоминаний, поддержки и обеспечения безопасности.",
           "Магазин учитывает согласие покупателя и отказ от рекламных сообщений. Сервисные сообщения по оформленному заказу обрабатываются отдельно от продвижения.",
         ],
@@ -276,7 +276,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
       {
         title: "Why we process it",
         paragraphs: [
-          "Website waitlist: the company name, line of business and WhatsApp number you leave in the form are used only to contact you about onboarding. The form runs on Google Forms and the answers are stored in the service owner's Google account. You can ask us to delete your entry.",
+          "Website contact form: the company name, line of business and WhatsApp number you leave in the form are used only to contact you about onboarding. The form runs on Google Forms and the answers are stored in the service owner's Google account. You can ask us to delete your entry.",
           "We use data for sign-in and access control, orders, payments and delivery, messaging and its history, reminders, support and security.",
           "The shop records a buyer's consent to, or refusal of, marketing messages. Service messages about a placed order are handled separately from marketing.",
         ],

@@ -253,7 +253,7 @@ export function InboxDemo({ waitlistHref }: { waitlistHref: string }) {
             <strong>{chat.name}</strong>
             <span>{channelNames[chat.channel]}</span>
           </header>
-          <div className="mk-play-messages">
+          <div className="mk-play-messages" key={`${current.id}-${open}`}>
             <p>{chat.text}</p>
             {step >= 1 && <p>{chat.reply}</p>}
           </div>
@@ -290,7 +290,7 @@ export function InboxDemo({ waitlistHref }: { waitlistHref: string }) {
             ) : (
               <>
                 <span>Готово. Так это работает и у вас.</span>
-                <a href={waitlistHref}>Встать в лист ожидания</a>
+                <a href={waitlistHref}>Связаться с нами</a>
                 <button
                   type="button"
                   className="is-quiet"
@@ -477,6 +477,107 @@ export function AutofillDemo() {
       </div>
       <p className="mk-play-note">
         Пример с вымышленными данными. Черновик всегда проверяет человек.
+      </p>
+    </div>
+  );
+}
+
+// Scenario = when to write + what to write. The text is the shop's own template.
+const scenarios = [
+  {
+    name: "Важная дата",
+    when: "За 3 дня до даты из карточки клиента",
+    text: "{имя}, здравствуйте! Через три дня {повод} у {получатель}. Собрать букет, как в прошлый раз: {состав}?",
+  },
+  {
+    name: "Давно не заказывали",
+    when: "Через 90 дней после последнего заказа",
+    text: "{имя}, здравствуйте! Это {магазин}. Давно вас не видели. Подобрать для вас букет к выходным?",
+  },
+  {
+    name: "После доставки",
+    when: "На следующий день после вручения",
+    text: "{имя}, спасибо за заказ! {получатель} получила букет. Будем рады отзыву!",
+  },
+];
+const person: Record<string, string> = {
+  имя: "Алина",
+  магазин: "Цветочный дом",
+  повод: "день рождения",
+  получатель: "мамы",
+  состав: "пионы, 15 шт.",
+};
+const fill = (text: string) =>
+  text.replace(/\{([^}]+)\}/g, (token, key: string) => person[key] ?? token);
+
+export function TemplateDemo() {
+  const [active, setActive] = useState(0);
+  const [texts, setTexts] = useState(scenarios.map(({ text }) => text));
+  const text = texts[active];
+  const update = (value: string) =>
+    setTexts(texts.map((item, index) => (index === active ? value : item)));
+
+  return (
+    <div className="mk-fill">
+      <div className="mk-fill-pick" role="group" aria-label="Сценарий">
+        {scenarios.map(({ name }, index) => (
+          <button
+            key={name}
+            type="button"
+            aria-pressed={index === active}
+            onClick={() => setActive(index)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
+      <div className="mk-fill-body">
+        <div className="mk-fill-card">
+          <div className="mk-fill-card-head">
+            <strong>Шаблон</strong>
+            <b>{scenarios[active].when}</b>
+          </div>
+          <textarea
+            aria-label="Текст шаблона"
+            rows={5}
+            value={text}
+            onChange={(event) => update(event.target.value)}
+          />
+          <div className="mk-tpl-vars" role="group" aria-label="Подстановки">
+            {Object.keys(person).map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => update(`${text} {${key}}`)}
+              >
+                {`{${key}}`}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="is-quiet"
+            onClick={() => update(scenarios[active].text)}
+          >
+            Вернуть исходный текст
+          </button>
+        </div>
+        <div className="mk-fill-chat" aria-live="polite">
+          <header>
+            <img src={logo("whatsapp")} alt="" />
+            <strong>Алина</strong>
+            <span>так увидит клиент</span>
+          </header>
+          <p className="is-out">{fill(text)}</p>
+          <small>
+            Сообщение отправляет сотрудник. CRM готовит текст и напоминает, кому
+            написать сегодня.
+          </small>
+        </div>
+      </div>
+      <p className="mk-play-note">
+        Вымышленный пример. Измените текст слева и посмотрите, что получит
+        клиент.
       </p>
     </div>
   );
