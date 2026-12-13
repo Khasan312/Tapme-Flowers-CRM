@@ -779,32 +779,114 @@ function Flowers() {
   );
 }
 
+// Every feature is shown working, not described: pick a tab and try it.
+const featureTabs = [
+  {
+    id: "chats",
+    tab: "Чаты",
+    line: "WhatsApp, Instagram и Telegram в одном окне. Ответьте клиенту и доведите заказ до выдачи.",
+    path: "product/chats",
+  },
+  {
+    id: "orders",
+    tab: "Заказ из переписки",
+    line: "Агент читает сообщение и сам заполняет карточку заказа. Вы проверяете и сохраняете.",
+    path: "product/orders",
+  },
+  {
+    id: "delivery",
+    tab: "Доставка",
+    line: "Заказы разложены по окнам, курьер знает адрес, клиент видит статус по ссылке.",
+    path: "product/delivery",
+  },
+  {
+    id: "reminders",
+    tab: "Напоминания",
+    line: "CRM подскажет, кому написать сегодня. Текст сообщения ваш: измените шаблон и посмотрите.",
+    path: "product/customers",
+  },
+];
+
+function FeatureTabs() {
+  const [active, setActive] = useState(0);
+  const feature = featureTabs[active];
+
+  return (
+    <section
+      id="features"
+      className="mk-screens"
+      aria-labelledby="features-title"
+    >
+      <div className="mk-screens-head">
+        <h2 id="features-title">Попробуйте, как это работает</h2>
+        <div role="tablist" aria-label="Возможности Tapme">
+          {featureTabs.map(({ id, tab }, index) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`feature-tab-${id}`}
+              aria-selected={index === active}
+              aria-controls="feature-panel"
+              onClick={() => setActive(index)}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div
+        id="feature-panel"
+        role="tabpanel"
+        aria-labelledby={`feature-tab-${feature.id}`}
+        className="mk-feature-panel"
+        key={feature.id}
+      >
+        <p>
+          {feature.line}{" "}
+          <a className="mk-text-link" href={siteUrl(feature.path)}>
+            Подробнее <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        </p>
+        {feature.id === "chats" && <InboxDemo waitlistHref="#waitlist" />}
+        {feature.id === "orders" && <AutofillDemo />}
+        {feature.id === "reminders" && <TemplateDemo />}
+        {feature.id === "delivery" && (
+          <figure className="mk-feature-screen">
+            <img
+              src={siteUrl("screens/deliveries.jpg")}
+              alt="Экран доставки Tapme Flowers: заказы по окнам и маршруты курьеров"
+              width={1200}
+              height={718}
+              loading="lazy"
+            />
+            <figcaption>
+              Настоящий экран Tapme Flowers с демонстрационными данными.
+            </figcaption>
+          </figure>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <>
       <Hero />
       <div className="mk-wrap">
+        <FeatureTabs />
         <section
           id="products"
           className="mk-tailor"
           aria-labelledby="tailor-title"
         >
-          <div className="mk-tailor-head">
-            <h2 id="tailor-title">Соберём Tapme под ваш бизнес</h2>
-            <p>
-              В основе одна система: переписка, заказы и клиенты. Этапы заказа,
-              карточки и напоминания мы настраиваем под то, как работаете именно
-              вы.
-            </p>
-          </div>
+          <h2 id="tailor-title">Соберём Tapme под ваш бизнес</h2>
           <div className="mk-products">
             <article className="mk-product is-ready">
               <span className="mk-status">Уже работает</span>
               <h3>Tapme Flowers</h3>
-              <p>
-                Для цветочных магазинов: состав букета, флорист, окна доставки и
-                напоминания о важных датах клиентов.
-              </p>
+              <p>Готовая версия для цветочных магазинов.</p>
               <a className="mk-btn mk-btn-dark" href={siteUrl("flowers")}>
                 Открыть Tapme Flowers{" "}
                 <ArrowRight size={17} aria-hidden="true" />
@@ -813,29 +895,12 @@ function Home() {
             <article className="mk-product">
               <span className="mk-status">Под заказ</span>
               <h3>Tapme для вашего бизнеса</h3>
-              <p>
-                Торты, подарки, салон, сервис или мастерская. Расскажите, как вы
-                принимаете заказы в переписке, и мы соберём версию под вас.
-              </p>
+              <p>Торты, подарки, салон, сервис: настроим этапы под вас.</p>
               <a className="mk-btn mk-btn-light" href="#waitlist">
                 Обсудить свою версию
               </a>
             </article>
           </div>
-          <ol className="mk-tailor-steps">
-            <li>
-              <strong>Вы рассказываете,</strong> как сейчас идёт заказ: от
-              первого сообщения до выдачи.
-            </li>
-            <li>
-              <strong>Мы настраиваем</strong> этапы, карточку заказа и роли
-              команды под ваш процесс.
-            </li>
-            <li>
-              <strong>Запускаем вместе:</strong> подключаем WhatsApp и Instagram
-              и обучаем сотрудников.
-            </li>
-          </ol>
         </section>
         <Trust />
       </div>
