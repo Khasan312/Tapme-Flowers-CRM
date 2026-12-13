@@ -526,6 +526,14 @@ function Home() {
               Как это работает <ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
+          <p className="mk-hero-cta">
+            Хотите подключить свой магазин?{" "}
+            <a href={operator.whatsappHref}>
+              <MessageCircle size={16} aria-hidden="true" /> Напишите нам в
+              WhatsApp
+            </a>{" "}
+            — поможем настроить CRM и каналы.
+          </p>
           <Channels />
           <HeroVideo />
         </div>

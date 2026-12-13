@@ -423,6 +423,21 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.mk-hero .mk-wrap > .mk-hero-cta {
+  margin-top: 16px;
+  max-width: 440px;
+  color: var(--mk-muted);
+  font-size: 14px;
+}
+.mk .mk-hero-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--mk-purple);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .mk-channels {
   list-style: none;
   display: flex;
