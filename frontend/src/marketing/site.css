@@ -545,240 +545,85 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-/* Interactive block: pick a message, step through the order. */
-.mk-flowbox {
+/* Real product screens in tabs. */
+.mk-screens {
   display: flex;
   flex-direction: column;
   gap: 22px;
-  padding: clamp(18px, 3vw, 28px);
-  border-radius: 28px;
-  background: var(--mk-accent-band);
-  color: #fff;
 }
-.mk-flowbox-head {
+.mk-screens-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 14px 24px;
 }
-.mk .mk-flowbox h2 {
+.mk .mk-screens h2 {
   margin: 0;
+  font-size: clamp(22px, 2.8vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.mk-screens [role="tablist"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mk-screens [role="tab"] {
+  min-height: 44px;
+  height: auto;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--mk-line);
+  color: var(--mk-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mk-screens [role="tab"][aria-selected="true"] {
+  background: var(--mk-accent-band);
+  box-shadow: none;
   color: #fff;
-  font-size: clamp(20px, 2.4vw, 24px);
+}
+.mk-screens-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+  padding: clamp(16px, 3vw, 32px);
+  border-radius: 28px;
+  background: linear-gradient(135deg, #fde3d5, #f3e6d8);
+}
+.mk-screens-text h3 {
+  margin: 0 0 10px;
+  font-family: var(--mk-display);
+  font-size: clamp(19px, 2vw, 24px);
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
-.mk-flowbox-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.mk-screens-text p {
+  margin: 0 0 14px;
+  color: var(--mk-body);
 }
-.mk-flowbox-steps button {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  box-shadow: inset 0 0 0 1px #fff;
-  color: #fff;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.mk-flowbox-steps button[aria-pressed="true"] {
-  background: #fff;
-  color: var(--mk-ink);
-}
-.mk-flowbox-steps span {
-  font-variant-numeric: tabular-nums;
-}
-.mk-flowbox-body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 16px;
-}
-.mk-flowbox-messages {
-  flex: 1 1 300px;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.mk-flowbox-messages > p {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 600;
-}
-.mk-flowbox-messages button {
+.mk-screens-panel img {
   display: block;
+  width: 100%;
   height: auto;
-  padding: 12px 16px;
-  border: 0;
-  border-radius: 16px;
-  background: #fff;
-  color: var(--mk-ink);
-  font: inherit;
-  font-size: 15px;
-  text-align: left;
-  cursor: pointer;
-  opacity: 0.86;
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--mk-line);
 }
-.mk-flowbox-messages button[aria-pressed="true"] {
-  box-shadow: 0 0 0 3px var(--mk-ink);
-  opacity: 1;
-}
-.mk-flowbox-messages strong {
-  display: block;
-  color: var(--mk-success-ink);
-  font-size: 12px;
-}
-.mk-flowbox-messages strong[data-channel="instagram"] {
-  color: #b0245a;
-}
-.mk-flowbox-messages small {
-  margin-top: auto;
-  padding-top: 8px;
+.mk .mk-screens-note {
+  margin: 0;
+  color: var(--mk-muted);
   font-size: 13px;
 }
-.mk-flowbox-panel {
-  flex: 1.3 1 380px;
-  box-sizing: border-box;
-  min-width: 0;
-  min-height: 420px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: clamp(16px, 2.4vw, 22px);
-  border-radius: 20px;
-  background: linear-gradient(180deg, #fff, #fbf3ea);
-  color: var(--mk-ink);
-  text-align: left;
-}
-.mk-flowbox-chat {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.mk-flowbox-chat p {
-  align-self: flex-start;
-  max-width: 85%;
-  margin: 0;
-  padding: 10px 14px;
-  border-radius: 16px 16px 16px 4px;
-  background: var(--mk-tile);
-  font-size: 15px;
-}
-.mk-flowbox-chat p + p {
-  align-self: flex-end;
-  border-radius: 16px 16px 4px 16px;
-  background: var(--mk-ink);
-  color: #fff;
-}
-.mk-flowbox-empty {
-  flex: 1;
-  display: grid;
-  place-items: center;
-  border: 1.5px dashed #d9c3b3;
-  border-radius: 16px;
-  color: var(--mk-muted);
-  font-size: 14px;
-}
-.mk-flowbox-order {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 18px;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--mk-line);
-}
-.mk-flowbox-order-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--mk-muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.mk-flowbox-order-head b {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--mk-tile);
-  color: var(--mk-body);
-  font-size: 13px;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.mk-flowbox-order-head b.is-paid {
-  background: var(--mk-success-wash);
-  color: var(--mk-success-ink);
-}
-.mk-flowbox-order > strong {
-  font-family: var(--mk-display);
-  font-size: 20px;
-  line-height: 1.2;
-}
-.mk-flowbox-order dl {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
-  font-size: 14px;
-}
-.mk-flowbox-order dt {
-  color: var(--mk-muted);
-  font-size: 12px;
-}
-.mk-flowbox-order dd {
-  margin: 0;
-}
-.mk-flowbox-order > p {
-  margin: 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--mk-line);
-  font-size: 14px;
-}
-.mk-flowbox-qr {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.mk-flowbox-qr i {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 6px;
-  background:
-    linear-gradient(45deg, var(--mk-ink) 25%, #0000 25% 75%, var(--mk-ink) 75%)
-      0 0 / 8px 8px,
-    linear-gradient(45deg, var(--mk-ink) 25%, #0000 25% 75%, var(--mk-ink) 75%)
-      4px 4px / 8px 8px,
-    #fff;
-  box-shadow: inset 0 0 0 1px var(--mk-ink);
-}
-.mk-flowbox-track {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  font-weight: 600;
-}
-.mk-flowbox-track span + span::before {
-  content: "→ ";
-  color: var(--mk-muted);
-}
-.mk-flowbox-track span:last-child {
-  color: var(--mk-success-ink);
-}
-.mk .mk-flowbox-caption {
-  margin: auto 0 0;
-  color: var(--mk-body);
-  font-size: 14px;
+@media (max-width: 820px) {
+  .mk-screens-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 /* Trust facts: one ruled line, not three cards. */
 .mk-trust {
@@ -986,61 +831,6 @@
 }
 .mk-demo-next .mk-actions {
   margin-top: 0;
-}
-.mk-showcase {
-  display: grid;
-  gap: clamp(36px, 6vw, 72px);
-}
-.mk-showcase-row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 64px);
-}
-.mk-showcase-row:nth-child(even) .mk-showcase-text {
-  order: 2;
-}
-.mk-showcase-text h3 {
-  margin: 0 0 10px;
-  font-family: var(--mk-display);
-  font-size: clamp(24px, 3vw, 32px);
-  letter-spacing: -0.035em;
-}
-.mk-showcase-text p {
-  color: var(--mk-body);
-  font-size: 17px;
-}
-.mk-showcase-text ul {
-  list-style: none;
-  display: grid;
-  gap: 8px;
-  margin: 16px 0 6px;
-  padding: 0;
-}
-.mk-showcase-text li {
-  display: flex;
-  gap: 9px;
-  align-items: flex-start;
-}
-.mk-showcase-text li svg {
-  flex: none;
-  margin-top: 3px;
-  color: var(--mk-accent);
-}
-/* Product screens sit in a quiet tile, no shadow. */
-.mk-showcase-row img {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: auto;
-  padding: clamp(10px, 1.6vw, 20px);
-  border-radius: 22px;
-  background: var(--mk-tile);
-}
-.mk-showcase-note {
-  margin-top: 28px;
-  color: var(--mk-muted);
-  font-size: 13px;
 }
 .mk-channel-cards {
   display: grid;
@@ -1586,7 +1376,6 @@
   .mk-grid-three,
   .mk-flow,
   .mk-products,
-  .mk-showcase-row,
   .mk-channel-cards,
   .mk-faq-section {
     grid-template-columns: 1fr;
@@ -1657,9 +1446,4 @@
   font-size: 13px;
   width: fit-content;
   text-underline-offset: 3px;
-}
-@media (max-width: 660px) {
-  .mk-showcase-row:nth-child(even) .mk-showcase-text {
-    order: 0;
-  }
 }

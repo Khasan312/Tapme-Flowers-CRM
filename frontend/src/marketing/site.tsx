@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   Bell,
   BookOpen,
-  Check,
   ChevronDown,
   CircleHelp,
   ClipboardList,
@@ -30,7 +29,6 @@ import {
   waitlist,
 } from "./content";
 import { ProductDemo } from "./demo";
-import { OrderFlow } from "./flow";
 import { legalDocuments } from "./legal";
 import { siteUrl } from "./routes";
 import "@fontsource/inter/400.css";
@@ -457,8 +455,8 @@ function CTA() {
         <span className="mk-kicker">Лист ожидания</span>
         <h2>{waitlist.offer}</h2>
         <p>
-          Оставьте название магазина и номер. Подключим WhatsApp и Instagram и
-          настроим CRM вместе с вами.
+          Успейте до главных дней года: 14 февраля и 8 Марта. Подключим WhatsApp
+          и Instagram и настроим CRM вместе с вами.
         </p>
         <WaitlistForm />
         <WaitlistNote />
@@ -491,23 +489,101 @@ const channelLogo = (id: string) =>
   Object.entries(channelLogos).find(([file]) =>
     file.startsWith(`./channel-logos/${id}.`),
   )?.[1];
-const showcase = [
+// Real Tapme Flowers screens captured with demo data, in the order an order moves.
+const screens = [
   {
     id: "orders",
+    tab: "Заказы",
     image: "orders",
     alt: "Экран заказов Tapme Flowers: карточки заказов на сегодня и задачи",
+    title: "Все заказы на сегодня на одном экране",
+    text: "Видно, что собрать, что опаздывает и что не оплачено. Заказ создаётся из переписки, без тетради и таблиц.",
+    path: "product/orders",
+  },
+  {
+    id: "order",
+    tab: "Карточка заказа",
+    image: "order",
+    alt: "Карточка заказа Tapme Flowers: состав, получатель, сумма и этапы",
+    title: "Состав, получатель и оплата в одной карточке",
+    text: "Менеджер отмечает оплату, флорист видит, что собрать, и заказ переходит по этапам до вручения.",
+    path: "product/orders",
   },
   {
     id: "delivery",
+    tab: "Доставка",
     image: "deliveries",
     alt: "Экран доставки Tapme Flowers: заказы по окнам и маршруты курьеров",
+    title: "Курьер знает адрес и время, клиент видит статус",
+    text: "Заказы разложены по окнам доставки. Покупателю уходит ссылка, по которой он следит за букетом.",
+    path: "product/delivery",
   },
   {
-    id: "customers",
+    id: "reminders",
+    tab: "Напоминания",
     image: "reminders",
     alt: "Экран напоминаний Tapme Flowers: кому написать сегодня по важным датам",
+    title: "CRM подскажет, кому написать сегодня",
+    text: "Дни рождения и годовщины клиентов сохраняются из заказов и возвращаются напоминанием перед датой.",
+    path: "product/customers",
   },
 ];
+
+function ProductScreens() {
+  const [active, setActive] = useState(0);
+  const screen = screens[active];
+
+  return (
+    <section
+      id="how-it-works"
+      className="mk-screens"
+      aria-labelledby="screens-title"
+    >
+      <div className="mk-screens-head">
+        <h2 id="screens-title">Как это выглядит в работе</h2>
+        <div role="tablist" aria-label="Экраны Tapme Flowers">
+          {screens.map(({ id, tab }, index) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`screen-tab-${id}`}
+              aria-selected={index === active}
+              aria-controls="screen-panel"
+              onClick={() => setActive(index)}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div
+        id="screen-panel"
+        role="tabpanel"
+        aria-labelledby={`screen-tab-${screen.id}`}
+        className="mk-screens-panel"
+      >
+        <div className="mk-screens-text">
+          <h3>{screen.title}</h3>
+          <p>{screen.text}</p>
+          <a className="mk-text-link" href={siteUrl(screen.path)}>
+            Подробнее <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+        <img
+          key={screen.image}
+          src={siteUrl(`screens/${screen.image}.jpg`)}
+          alt={screen.alt}
+          width={1200}
+          height={718}
+        />
+      </div>
+      <p className="mk-screens-note">
+        Настоящие экраны Tapme Flowers с демонстрационными данными.
+      </p>
+    </section>
+  );
+}
 
 function Channels() {
   return (
@@ -543,7 +619,7 @@ function Home() {
           </h1>
           <p>
             Tapme собирает переписку из WhatsApp и Instagram, заказы и доставку
-            в одной CRM. Сейчас подключаем первые магазины в Бишкеке.
+            в одной CRM. Подключим и настроим сами.
           </p>
           <WaitlistForm id="waitlist" />
           <WaitlistNote />
@@ -558,7 +634,7 @@ function Home() {
         </div>
       </section>
       <div className="mk-wrap">
-        <OrderFlow />
+        <ProductScreens />
         <ul className="mk-trust" aria-label="Данные и безопасность">
           <li>
             <strong>Официальные API Meta.</strong> Магазин сам подключает
@@ -574,46 +650,6 @@ function Home() {
           </li>
         </ul>
       </div>
-      <section className="mk-wrap mk-section">
-        <div className="mk-section-head">
-          <span className="mk-kicker">ВОЗМОЖНОСТИ</span>
-          <h2>Что уже есть в Tapme Flowers</h2>
-          <p>Настоящие экраны CRM: заказы, доставка и напоминания клиентам.</p>
-        </div>
-        <div className="mk-showcase">
-          {showcase.map(({ id, image, alt }) => {
-            const item = features.find((feature) => feature.id === id)!;
-            return (
-              <article key={id} className="mk-showcase-row">
-                <div className="mk-showcase-text">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                  <ul>
-                    {item.points.map((point) => (
-                      <li key={point}>
-                        <Check size={16} aria-hidden="true" /> {point}
-                      </li>
-                    ))}
-                  </ul>
-                  <a className="mk-text-link" href={siteUrl(`product/${id}`)}>
-                    Подробнее <ArrowRight size={17} aria-hidden="true" />
-                  </a>
-                </div>
-                <img
-                  src={siteUrl(`screens/${image}.jpg`)}
-                  alt={alt}
-                  width={1200}
-                  height={720}
-                  loading="lazy"
-                />
-              </article>
-            );
-          })}
-        </div>
-        <p className="mk-showcase-note">
-          Экраны Tapme Flowers с демонстрационными данными.
-        </p>
-      </section>
       <section
         className="mk-wrap mk-section mk-faq-section mk-faq-home"
         aria-labelledby="home-faq-title"

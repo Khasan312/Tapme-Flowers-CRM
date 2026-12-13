@@ -226,5 +226,5 @@ export const waitlist = {
     "https://docs.google.com/forms/d/1OyxAHF3OBHRfnDlmCTsefnsI75qWdliGutZRs1uRL7E",
   shopEntry: "",
   phoneEntry: "",
-  offer: "Первым магазинам — бесплатно на время запуска",
+  offer: "Первым 10 магазинам — бесплатно до 8 Марта",
 } as const;

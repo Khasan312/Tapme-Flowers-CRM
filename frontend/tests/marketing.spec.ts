@@ -20,11 +20,11 @@ test("opens marketing for anonymous visitors and preserves the CRM entry", async
   await expect(waitlist).toHaveAttribute("action", /docs\.google\.com\/forms/);
   await expect(waitlist).toHaveAttribute("target", "_blank");
 
-  // Picking a message restarts the flow; picking a step shows that stage of the order.
-  await page.getByRole("button", { name: /Алина/ }).click();
-  await page.getByRole("button", { name: /04 Готово/ }).click();
-  await expect(page.getByText("Выдан").first()).toBeVisible();
-  await expect(page.getByText("Композиция в коробке")).toBeVisible();
+  // Tabs swap the real CRM screen and its caption.
+  await page.getByRole("tab", { name: "Доставка" }).click();
+  await expect(
+    page.getByRole("img", { name: /Экран доставки Tapme Flowers/ }),
+  ).toBeVisible();
 
   const navigation = page.getByRole("navigation", {
     name: "Основная навигация",
