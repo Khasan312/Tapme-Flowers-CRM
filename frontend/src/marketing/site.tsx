@@ -6,6 +6,7 @@ import {
   ArrowUpRight,
   Bell,
   BookOpen,
+  Check,
   ChevronDown,
   CircleHelp,
   ClipboardList,
@@ -254,9 +255,9 @@ function Header({ path }: { path: string }) {
           </a>
           <a
             className="mk-btn mk-btn-dark mk-header-demo"
-            href={siteUrl("demo")}
+            href={operator.whatsappHref}
           >
-            Попробовать <ArrowUpRight size={15} aria-hidden="true" />
+            Написать нам <ArrowUpRight size={15} aria-hidden="true" />
           </a>
           <button
             className="mk-menu-toggle"
@@ -411,18 +412,50 @@ const channelLogos = import.meta.glob<string>(
   { eager: true, import: "default", query: "?url" },
 );
 const channels = [
-  { id: "whatsapp", name: "WhatsApp" },
-  { id: "instagram", name: "Instagram" },
-  { id: "telegram", name: "Telegram", soon: true },
+  {
+    id: "whatsapp",
+    name: "WhatsApp",
+    description: "Номер магазина для заказов: переписка, фото, QR-код оплаты.",
+  },
+  {
+    id: "instagram",
+    name: "Instagram",
+    description: "Сообщения в Direct профессионального аккаунта магазина.",
+  },
+  {
+    id: "telegram",
+    name: "Telegram",
+    soon: true,
+    description: "Переписка с аккаунта магазина через бота Tapme.",
+  },
+];
+const channelLogo = (id: string) =>
+  Object.entries(channelLogos).find(([file]) =>
+    file.startsWith(`./channel-logos/${id}.`),
+  )?.[1];
+const showcase = [
+  {
+    id: "orders",
+    image: "orders",
+    alt: "Экран заказов Tapme Flowers: карточки заказов на сегодня и задачи",
+  },
+  {
+    id: "delivery",
+    image: "deliveries",
+    alt: "Экран доставки Tapme Flowers: заказы по окнам и маршруты курьеров",
+  },
+  {
+    id: "customers",
+    image: "reminders",
+    alt: "Экран напоминаний Tapme Flowers: кому написать сегодня по важным датам",
+  },
 ];
 
 function Channels() {
   return (
     <ul className="mk-channels" aria-label="Каналы">
       {channels.map(({ id, name, soon }) => {
-        const logo = Object.entries(channelLogos).find(([file]) =>
-          file.startsWith(`./channel-logos/${id}.`),
-        )?.[1];
+        const logo = channelLogo(id);
         return (
           <li key={id} data-channel={id}>
             {logo ? (
@@ -495,9 +528,6 @@ function Home() {
           </div>
           <Channels />
           <HeroVideo />
-          <div id="product-demo">
-            <ProductDemo />
-          </div>
         </div>
       </section>
       <section
@@ -518,6 +548,9 @@ function Home() {
             </li>
           ))}
         </ol>
+        <div id="product-demo" className="mk-steps-demo">
+          <ProductDemo />
+        </div>
       </section>
       <section className="mk-band" aria-labelledby="home-products-title">
         <div className="mk-wrap mk-section">
@@ -561,20 +594,73 @@ function Home() {
         <div className="mk-section-head">
           <span className="mk-kicker">ВОЗМОЖНОСТИ</span>
           <h2>Что уже есть в Tapme Flowers</h2>
-          <p>
-            Чаты, заказы, доставка и клиентская база. Для одного магазина и для
-            сети.
-          </p>
+          <p>Настоящие экраны CRM: заказы, доставка и напоминания клиентам.</p>
         </div>
-        <div className="mk-grid">
-          {features.map((item, i) => (
-            <Card
-              key={item.id}
-              {...item}
-              icon={icons[i]}
-              path={`product/${item.id}`}
-            />
-          ))}
+        <div className="mk-showcase">
+          {showcase.map(({ id, image, alt }) => {
+            const item = features.find((feature) => feature.id === id)!;
+            return (
+              <article key={id} className="mk-showcase-row">
+                <div className="mk-showcase-text">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                  <ul>
+                    {item.points.map((point) => (
+                      <li key={point}>
+                        <Check size={16} aria-hidden="true" /> {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <a className="mk-text-link" href={siteUrl(`product/${id}`)}>
+                    Подробнее <ArrowRight size={17} aria-hidden="true" />
+                  </a>
+                </div>
+                <img
+                  src={siteUrl(`screens/${image}.jpg`)}
+                  alt={alt}
+                  width={1200}
+                  height={720}
+                  loading="lazy"
+                />
+              </article>
+            );
+          })}
+        </div>
+        <p className="mk-showcase-note">
+          Экраны Tapme Flowers с демонстрационными данными.
+        </p>
+      </section>
+      <section className="mk-band" aria-labelledby="home-channels-title">
+        <div className="mk-wrap mk-section">
+          <div className="mk-section-head">
+            <span className="mk-kicker">КАНАЛЫ</span>
+            <h2 id="home-channels-title">Все сообщения в одной CRM</h2>
+            <p>
+              Команда отвечает клиентам из CRM, а каждый новый собеседник сам
+              попадает в клиентскую базу.
+            </p>
+          </div>
+          <div className="mk-channel-cards">
+            {channels.map(({ id, name, soon, description }) => {
+              const logo = channelLogo(id);
+              return (
+                <article key={id} className="mk-channel-card" data-channel={id}>
+                  <span className="mk-channel-mark">
+                    {logo ? (
+                      <img src={logo} alt="" />
+                    ) : (
+                      <i className="mk-channel-dot" aria-hidden="true" />
+                    )}
+                  </span>
+                  <h3>{name}</h3>
+                  <p>{description}</p>
+                  <span className="mk-status">
+                    {soon ? "Скоро" : "Подключается сейчас"}
+                  </span>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
       <section
