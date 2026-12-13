@@ -15,6 +15,17 @@ test("opens marketing for anonymous visitors and preserves the CRM entry", async
   );
   expect(authRequests).toBe(0);
 
+  // The waitlist is a plain form that opens the Google Form in a new tab.
+  const waitlist = page.locator("#waitlist");
+  await expect(waitlist).toHaveAttribute("action", /docs\.google\.com\/forms/);
+  await expect(waitlist).toHaveAttribute("target", "_blank");
+
+  // Picking a message restarts the flow; picking a step shows that stage of the order.
+  await page.getByRole("button", { name: /Алина/ }).click();
+  await page.getByRole("button", { name: /04 Готово/ }).click();
+  await expect(page.getByText("Выдан").first()).toBeVisible();
+  await expect(page.getByText("Композиция в коробке")).toBeVisible();
+
   const navigation = page.getByRole("navigation", {
     name: "Основная навигация",
   });

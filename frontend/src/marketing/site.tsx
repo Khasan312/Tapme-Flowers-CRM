@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
-  ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -14,7 +13,6 @@ import {
   Layers3,
   Menu,
   MessageCircle,
-  Play,
   Plus,
   Store,
   Truck,
@@ -29,16 +27,16 @@ import {
   operator,
   questions,
   solutions,
-  steps,
+  waitlist,
 } from "./content";
 import { ProductDemo } from "./demo";
+import { OrderFlow } from "./flow";
 import { legalDocuments } from "./legal";
 import { siteUrl } from "./routes";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
-import "@fontsource/literata/700.css";
-import "@fontsource/literata/700-italic.css";
+import "@fontsource/unbounded/700.css";
 import "./site.css";
 import "./demo.css";
 
@@ -184,7 +182,7 @@ function Header({ path }: { path: string }) {
           aria-label="Основная навигация"
         >
           <SiteLink link={{ path: "", label: "Главная" }} current={path} />
-          {navigation.map(({ label, links }, index) => {
+          {navigation.slice(0, 1).map(({ label, links }, index) => {
             const isOpen = openGroup?.index === index;
 
             function closeHoverMenu() {
@@ -252,6 +250,8 @@ function Header({ path }: { path: string }) {
               </div>
             );
           })}
+          <SiteLink link={{ path: "demo", label: "Демо" }} current={path} />
+          <SiteLink link={{ path: "faq", label: "Вопросы" }} current={path} />
           <a className="mk-mobile-demo" href={siteUrl("demo")}>
             Попробовать демо
           </a>
@@ -262,9 +262,9 @@ function Header({ path }: { path: string }) {
           </a>
           <a
             className="mk-btn mk-btn-dark mk-header-demo"
-            href={operator.whatsappHref}
+            href={`${siteUrl()}#waitlist`}
           >
-            Написать нам <ArrowUpRight size={15} aria-hidden="true" />
+            В лист ожидания
           </a>
           <button
             className="mk-menu-toggle"
@@ -371,24 +371,59 @@ function FAQ({ limit = questions.length }: { limit?: number }) {
   );
 }
 
+// A plain GET form: it opens the Google Form in a new tab and works without JavaScript.
+function WaitlistForm({ id }: { id?: string }) {
+  return (
+    <form
+      id={id}
+      className="mk-waitlist"
+      action={waitlist.formUrl}
+      method="get"
+      target="_blank"
+      rel="noopener"
+    >
+      {waitlist.shopEntry && <input type="hidden" name="usp" value="pp_url" />}
+      <input
+        type="text"
+        name={waitlist.shopEntry || undefined}
+        aria-label="Название магазина"
+        placeholder="Название магазина"
+        autoComplete="organization"
+      />
+      <input
+        type="tel"
+        name={waitlist.phoneEntry || undefined}
+        aria-label="Номер WhatsApp"
+        placeholder="Номер WhatsApp"
+        autoComplete="tel"
+      />
+      <button type="submit">Встать в лист ожидания</button>
+    </form>
+  );
+}
+
+function WaitlistNote() {
+  return (
+    <p className="mk-waitlist-note">
+      Откроется короткая форма. Напишем в WhatsApp, когда подойдёт ваша очередь.
+      Отправляя форму, вы принимаете{" "}
+      <a href={siteUrl("privacy")}>политику конфиденциальности</a>.
+    </p>
+  );
+}
+
 function CTA() {
   return (
     <section className="mk-wrap mk-section">
       <div className="mk-cta">
-        <span className="mk-kicker">Tapme</span>
-        <h2>Посмотрите, как сообщение становится заказом</h2>
+        <span className="mk-kicker">Лист ожидания</span>
+        <h2>{waitlist.offer}</h2>
         <p>
-          Попробуйте демо или напишите нам. Поможем подключить каналы и
-          настроить CRM.
+          Оставьте название магазина и номер. Подключим WhatsApp и Instagram и
+          настроим CRM вместе с вами.
         </p>
-        <div className="mk-actions">
-          <a className="mk-btn mk-btn-dark" href={siteUrl("demo")}>
-            Открыть демо <ArrowRight size={17} aria-hidden="true" />
-          </a>
-          <a className="mk-btn mk-btn-light" href={operator.whatsappHref}>
-            <MessageCircle size={17} aria-hidden="true" /> Написать в WhatsApp
-          </a>
-        </div>
+        <WaitlistForm />
+        <WaitlistNote />
       </div>
     </section>
   );
@@ -403,18 +438,15 @@ const channels = [
   {
     id: "whatsapp",
     name: "WhatsApp",
-    description: "Номер магазина для заказов: переписка, фото, QR-код оплаты.",
   },
   {
     id: "instagram",
     name: "Instagram",
-    description: "Сообщения в Direct профессионального аккаунта магазина.",
   },
   {
     id: "telegram",
     name: "Telegram",
     soon: true,
-    description: "Переписка с аккаунта магазина через бота Tapme.",
   },
 ];
 const channelLogo = (id: string) =>
@@ -460,132 +492,45 @@ function Channels() {
   );
 }
 
-function HeroVideo() {
-  // Plays once and stops on the ready order; reduced motion shows only the still frame.
-  const [motion] = useState(
-    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
-  const poster = siteUrl("hero/order-flow.jpg");
-  return (
-    <figure className="mk-hero-video">
-      {motion ? (
-        <video
-          src={siteUrl("hero/order-flow.mp4")}
-          poster={poster}
-          autoPlay
-          muted
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-        />
-      ) : (
-        <img src={poster} alt="" />
-      )}
-      <figcaption className="mk-visually-hidden">
-        Сообщения клиентов из телефона превращаются в готовый заказ на планшете
-        флориста.
-      </figcaption>
-    </figure>
-  );
-}
-
 function Home() {
   return (
     <>
       <section className="mk-hero">
         <div className="mk-wrap">
-          <span className="mk-kicker">
-            <i className="mk-kicker-dot" aria-hidden="true" /> Переписка и
-            заказы в одном месте
+          <span className="mk-offer">
+            <i className="mk-kicker-dot" aria-hidden="true" /> {waitlist.offer}
           </span>
           <h1>
-            От сообщения
-            <br /> <em>до выполненного заказа</em>
+            От сообщения <em>до выполненного</em> заказа
           </h1>
           <p>
-            Отвечайте клиентам, оформляйте заказы, принимайте оплату и следите
-            за доставкой в одной CRM.
+            Tapme собирает переписку из WhatsApp и Instagram, заказы и доставку
+            в одной CRM. Сейчас подключаем первые магазины в Бишкеке.
           </p>
-          <div className="mk-actions">
-            <a className="mk-btn mk-btn-dark" href={siteUrl("demo")}>
-              <Play size={16} aria-hidden="true" /> Попробовать демо
-            </a>
-            <a className="mk-btn mk-btn-light" href="#how-it-works">
-              Как это работает <ArrowDown size={16} aria-hidden="true" />
-            </a>
-          </div>
-          <p className="mk-hero-cta">
-            Хотите подключить свой магазин?{" "}
-            <a href={operator.whatsappHref}>
-              <MessageCircle size={16} aria-hidden="true" /> Напишите нам в
-              WhatsApp
-            </a>{" "}
-            — поможем настроить CRM и каналы.
-          </p>
+          <WaitlistForm id="waitlist" />
+          <WaitlistNote />
           <Channels />
-          <HeroVideo />
         </div>
       </section>
-      <section
-        id="how-it-works"
-        className="mk-wrap mk-section"
-        aria-labelledby="home-steps-title"
-      >
-        <div className="mk-section-head">
-          <span className="mk-kicker">КАК ЭТО РАБОТАЕТ</span>
-          <h2 id="home-steps-title">Один заказ, четыре шага</h2>
-          <p>Детали не теряются между чатом, тетрадью и курьером.</p>
-        </div>
-        <ol className="mk-flow">
-          {steps.map(({ title, description }) => (
-            <li key={title}>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </li>
-          ))}
-        </ol>
-        <div id="product-demo" className="mk-steps-demo">
-          <ProductDemo />
-        </div>
-      </section>
-      <section className="mk-band" aria-labelledby="home-products-title">
-        <div className="mk-wrap mk-section">
-          <div className="mk-section-head">
-            <span className="mk-kicker">ПРОДУКТЫ</span>
-            <h2 id="home-products-title">Начали с цветов, идём дальше</h2>
-            <p>
-              У каждого бизнеса свои заказы, поэтому для каждого мы делаем свою
-              версию Tapme.
-            </p>
-          </div>
-          <div className="mk-products">
-            <article className="mk-product is-ready">
-              <span className="mk-status">Работает сейчас</span>
-              <h3>Tapme Flowers</h3>
-              <p>
-                CRM для цветочных магазинов. Менеджер, флорист и курьер видят
-                свою часть заказа, владелец — все точки сразу.
-              </p>
-              <a className="mk-text-link" href={siteUrl("solutions")}>
-                Решения для цветочных магазинов{" "}
-                <ArrowRight size={17} aria-hidden="true" />
-              </a>
-            </article>
-            <article className="mk-product">
-              <span className="mk-status">Скоро</span>
-              <h3>Торты и подарки</h3>
-              <p>
-                Для кондитерских и магазинов подарков: заказы к дате, предоплата
-                и доставка получателю.
-              </p>
-              <a className="mk-text-link" href={operator.whatsappHref}>
-                Рассказать о своих заказах{" "}
-                <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
+      <div className="mk-wrap">
+        <OrderFlow />
+        <ul className="mk-trust" aria-label="Данные и безопасность">
+          <li>
+            <strong>Официальные API Meta</strong>
+            Магазин сам подключает WhatsApp и Instagram через платформу Meta.
+          </li>
+          <li>
+            <strong>Данные хранятся в ЕС</strong>
+            Переписку не продаём и не используем для рекламы и обучения ИИ.{" "}
+            <a href={siteUrl("privacy")}>Политика конфиденциальности</a>
+          </li>
+          <li>
+            <strong>Удаление по запросу</strong>
+            Удаляем данные в течение 30 дней.{" "}
+            <a href={siteUrl("data-deletion")}>Как это сделать</a>
+          </li>
+        </ul>
+      </div>
       <section className="mk-wrap mk-section">
         <div className="mk-section-head">
           <span className="mk-kicker">ВОЗМОЖНОСТИ</span>
@@ -625,39 +570,6 @@ function Home() {
         <p className="mk-showcase-note">
           Экраны Tapme Flowers с демонстрационными данными.
         </p>
-      </section>
-      <section className="mk-band" aria-labelledby="home-channels-title">
-        <div className="mk-wrap mk-section">
-          <div className="mk-section-head">
-            <span className="mk-kicker">КАНАЛЫ</span>
-            <h2 id="home-channels-title">Все сообщения в одной CRM</h2>
-            <p>
-              Команда отвечает клиентам из CRM, а каждый новый собеседник сам
-              попадает в клиентскую базу.
-            </p>
-          </div>
-          <div className="mk-channel-cards">
-            {channels.map(({ id, name, soon, description }) => {
-              const logo = channelLogo(id);
-              return (
-                <article key={id} className="mk-channel-card" data-channel={id}>
-                  <span className="mk-channel-mark">
-                    {logo ? (
-                      <img src={logo} alt="" />
-                    ) : (
-                      <i className="mk-channel-dot" aria-hidden="true" />
-                    )}
-                  </span>
-                  <h3>{name}</h3>
-                  <p>{description}</p>
-                  <span className="mk-status">
-                    {soon ? "Скоро" : "Подключается сейчас"}
-                  </span>
-                </article>
-              );
-            })}
-          </div>
-        </div>
       </section>
       <section
         className="mk-wrap mk-section mk-faq-section mk-faq-home"

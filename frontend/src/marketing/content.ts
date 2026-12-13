@@ -217,3 +217,13 @@ export const operatorEn = {
   name: `Individual Entrepreneur Osmonaliev Arsen Almazbekovich (${operator.name})`,
   location: "Bishkek, Kyrgyz Republic",
 } as const;
+
+// Waitlist answers go to a Google Form that opens in a new tab.
+// To pre-fill it from the site, paste the entry ids from the form's "Get pre-filled link".
+export const waitlist = {
+  formUrl:
+    "https://docs.google.com/forms/d/1OyxAHF3OBHRfnDlmCTsefnsI75qWdliGutZRs1uRL7E/viewform",
+  shopEntry: "",
+  phoneEntry: "",
+  offer: "Первым магазинам — бесплатно на время запуска",
+} as const;

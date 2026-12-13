@@ -1,38 +1,39 @@
-/* Tapme design system: tapme/docs/design (Logo v1, Luma Skin, FRONTEND-GUIDE). */
+/* Tapme landing: brick red, cream and white. Logo rules: tapme/docs/design (Logo v1). */
 .mk {
-  --mk-canvas: linear-gradient(180deg, #fdf6f7 0%, #faf5f8 40%, #f7f4fa 100%);
-  --mk-wash: linear-gradient(
-    180deg,
-    #efd8ec 0%,
-    #e8dcf4 24%,
-    #f6ecf3 58%,
-    #fdf6f700 100%
+  --mk-canvas: linear-gradient(180deg, #fff 0%, #fff8f1 55%, #fbf3ea 100%);
+  --mk-wash: radial-gradient(
+    ellipse 70% 90% at 50% 0%,
+    #f7c4b0 0%,
+    #fde3d5 38%,
+    #fff0 78%
   );
-  --mk-white: #fdf6f7;
+  --mk-white: #fff;
   --mk-solid: #fff;
-  --mk-panel: #ffffffd9;
-  --mk-sunken: #14121a0d;
-  --mk-tile: #efeaf0;
-  --mk-ink: #14121a;
-  --mk-body: #3b3743;
-  /* Lightest text colour: 5.09:1 on the canvas. #9e99a6 is for non-text only. */
-  --mk-muted: #6c6873;
-  --mk-ghost: #9e99a6;
-  --mk-line: #14121a1a;
-  --mk-hairline: #14121a12;
+  --mk-panel: #fff;
+  --mk-sunken: #1d15120d;
+  --mk-tile: #f3e6d8;
+  --mk-ink: #1d1512;
+  --mk-body: #3d302a;
+  /* Lightest text colour: 7.6:1 on cream. */
+  --mk-muted: #5a4a42;
+  --mk-line: #ecdccf;
+  --mk-hairline: #ecdccf;
   --mk-accent: #c0442b;
   --mk-accent-hover: #a93a24;
   --mk-accent-active: #94321f;
-  /* Accent text on an accent-tinted surface. */
   --mk-accent-deep: #a2381f;
-  --mk-accent-wash: #c0442b1a;
-  --mk-success-ink: #15693f;
-  --mk-success-wash: #197d4f1a;
-  --mk-plum: #241033;
-  --mk-overlay-shadow: 0 18px 50px #3c14322e;
-  --mk-serif: "Literata", Georgia, serif;
+  --mk-accent-band: linear-gradient(
+    135deg,
+    #c0442b 0%,
+    #a2381f 55%,
+    #7f2a16 100%
+  );
+  --mk-success-ink: #0f5c34;
+  --mk-success-wash: #d3f5e0;
+  --mk-overlay-shadow: 0 20px 50px -24px #a0381f73;
+  --mk-display: "Unbounded", "Inter", sans-serif;
   --mk-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mk-gutter: clamp(22px, 4vw, 40px);
+  --mk-gutter: clamp(20px, 4vw, 32px);
   --mk-hover-duration: 140ms;
   --mk-button-transition:
     background-color var(--mk-hover-duration) ease-out,
@@ -60,12 +61,13 @@
   text-wrap: balance;
 }
 .mk :is(h1, h2) {
-  font-family: var(--mk-serif);
+  font-family: var(--mk-display);
   font-weight: 700;
   overflow-wrap: break-word;
 }
 .mk :is(h1, h2) em {
-  font-style: italic;
+  font-style: normal;
+  color: var(--mk-accent);
 }
 .mk p {
   text-wrap: pretty;
@@ -99,7 +101,7 @@
 .mk-header {
   --mk-header-width: 1400px;
   --mk-header-inset: 14px;
-  --mk-header-tint: #fdf6f78c;
+  --mk-header-tint: #fff8f18c;
   --mk-header-font-size: 14px;
   --mk-header-nav-gap: 22px;
   --mk-header-nav-padding: 8px;
@@ -271,7 +273,7 @@
 }
 .mk a.mk-btn-dark {
   color: #fff;
-  background: var(--mk-accent);
+  background: linear-gradient(180deg, #c94a30, #a93a24);
 }
 .mk a.mk-btn-dark:hover {
   color: #fff;
@@ -283,14 +285,12 @@
 .mk a.mk-btn-light {
   color: var(--mk-ink);
   background: transparent;
-  box-shadow: inset 0 0 0 1px #14121a24;
+  box-shadow: inset 0 0 0 1px #e8cfc3;
+  background: #fff;
 }
 .mk a.mk-btn-light:hover {
   color: var(--mk-ink);
-  background: #14121a0a;
-}
-.mk a.mk-btn-light:active {
-  background: #14121a14;
+  background: var(--mk-tile);
 }
 .mk a.mk-header-demo {
   min-height: var(--mk-header-demo-height);
@@ -391,32 +391,47 @@
   border-radius: 50%;
   background: var(--mk-accent);
 }
-/* The header wash: the only tinted band, fading into the canvas. */
+/* Hero: centered, on a peach glow that fades into white. */
 .mk-hero {
-  padding: clamp(56px, 7vw, 96px) 0 52px;
+  padding: clamp(48px, 6vw, 72px) 0 56px;
   background: var(--mk-wash);
+  text-align: center;
 }
-.mk-hero .mk-kicker {
+.mk-hero .mk-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.mk-offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: #fff;
   color: var(--mk-ink);
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 15px;
+  font-weight: 600;
 }
 .mk-hero h1,
 .mk-intro h1 {
-  font-size: clamp(40px, 6vw, 76px);
-  line-height: 1.02;
-  letter-spacing: -0.045em;
+  font-size: clamp(34px, 5.4vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 .mk-hero h1 {
-  max-width: 880px;
-  margin: 22px 0 22px;
+  max-width: 980px;
+  margin: 0;
 }
 .mk-hero .mk-wrap > p,
 .mk-intro p {
-  max-width: 560px;
+  max-width: 620px;
+  margin: 0;
   color: var(--mk-body);
   font-size: clamp(17px, 2vw, 19px);
-  line-height: 1.6;
+  line-height: 1.55;
 }
 .mk-intro p {
   margin-inline: auto;
@@ -431,8 +446,321 @@
 .mk-cta .mk-actions {
   justify-content: center;
 }
-.mk-hero #product-demo {
-  margin-top: 42px;
+/* Waitlist: one white row that stacks on a phone. */
+.mk-waitlist {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  padding: 10px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--mk-overlay-shadow);
+}
+.mk-waitlist input {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #fbf3ea;
+  color: var(--mk-ink);
+  font: inherit;
+}
+.mk-waitlist input::placeholder {
+  color: var(--mk-muted);
+}
+.mk-waitlist button {
+  flex: 0 1 auto;
+  height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #c94a30, #a93a24);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--mk-button-transition);
+}
+.mk-waitlist button:hover {
+  background: var(--mk-accent-active);
+}
+.mk .mk-hero .mk-wrap > .mk-waitlist-note,
+.mk-waitlist-note {
+  max-width: 620px;
+  margin: 0;
+  color: var(--mk-muted);
+  font-size: 13px;
+}
+.mk .mk-waitlist-note a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* Interactive block: pick a message, step through the order. */
+.mk-flowbox {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(18px, 3vw, 28px);
+  border-radius: 28px;
+  background: var(--mk-accent-band);
+  color: #fff;
+}
+.mk-flowbox-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.mk .mk-flowbox h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(20px, 2.4vw, 24px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.mk-flowbox-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mk-flowbox-steps button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #fff;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mk-flowbox-steps button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--mk-ink);
+}
+.mk-flowbox-steps span {
+  font-variant-numeric: tabular-nums;
+}
+.mk-flowbox-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 16px;
+}
+.mk-flowbox-messages {
+  flex: 1 1 300px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mk-flowbox-messages > p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.mk-flowbox-messages button {
+  display: block;
+  height: auto;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--mk-ink);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  opacity: 0.86;
+}
+.mk-flowbox-messages button[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--mk-ink);
+  opacity: 1;
+}
+.mk-flowbox-messages strong {
+  display: block;
+  color: var(--mk-success-ink);
+  font-size: 12px;
+}
+.mk-flowbox-messages strong[data-channel="instagram"] {
+  color: #b0245a;
+}
+.mk-flowbox-messages small {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+}
+.mk-flowbox-panel {
+  flex: 1.3 1 380px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(16px, 2.4vw, 22px);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fff, #fbf3ea);
+  color: var(--mk-ink);
+  text-align: left;
+}
+.mk-flowbox-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mk-flowbox-chat p {
+  align-self: flex-start;
+  max-width: 85%;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 16px 16px 16px 4px;
+  background: var(--mk-tile);
+  font-size: 15px;
+}
+.mk-flowbox-chat p + p {
+  align-self: flex-end;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--mk-ink);
+  color: #fff;
+}
+.mk-flowbox-empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed #d9c3b3;
+  border-radius: 16px;
+  color: var(--mk-muted);
+  font-size: 14px;
+}
+.mk-flowbox-order {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--mk-line);
+}
+.mk-flowbox-order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--mk-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mk-flowbox-order-head b {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mk-tile);
+  color: var(--mk-body);
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.mk-flowbox-order-head b.is-paid {
+  background: var(--mk-success-wash);
+  color: var(--mk-success-ink);
+}
+.mk-flowbox-order > strong {
+  font-family: var(--mk-display);
+  font-size: 20px;
+  line-height: 1.2;
+}
+.mk-flowbox-order dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+}
+.mk-flowbox-order dt {
+  color: var(--mk-muted);
+  font-size: 12px;
+}
+.mk-flowbox-order dd {
+  margin: 0;
+}
+.mk-flowbox-order > p {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--mk-line);
+  font-size: 14px;
+}
+.mk-flowbox-qr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mk-flowbox-qr i {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background:
+    linear-gradient(45deg, var(--mk-ink) 25%, #0000 25% 75%, var(--mk-ink) 75%)
+      0 0 / 8px 8px,
+    linear-gradient(45deg, var(--mk-ink) 25%, #0000 25% 75%, var(--mk-ink) 75%)
+      4px 4px / 8px 8px,
+    #fff;
+  box-shadow: inset 0 0 0 1px var(--mk-ink);
+}
+.mk-flowbox-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-weight: 600;
+}
+.mk-flowbox-track span + span::before {
+  content: "→ ";
+  color: var(--mk-muted);
+}
+.mk-flowbox-track span:last-child {
+  color: var(--mk-success-ink);
+}
+.mk .mk-flowbox-caption {
+  margin: auto 0 0;
+  color: var(--mk-body);
+  font-size: 14px;
+}
+.mk-trust {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 32px 0 0;
+  padding: 0;
+}
+.mk-trust li {
+  padding: 22px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--mk-muted);
+  font-size: 14px;
+}
+.mk-trust strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--mk-ink);
+  font-size: 16px;
+}
+.mk .mk-trust a {
+  color: var(--mk-accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .mk-hero-video {
   margin: 44px 0 0;
@@ -474,8 +802,9 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 24px 0 0;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
   padding: 0;
   color: var(--mk-ink);
   font-size: 14px;
@@ -486,8 +815,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
-  padding: 5px 14px 5px 11px;
+  min-height: 44px;
+  padding: 5px 16px 5px 12px;
   border: 1px solid color-mix(in srgb, var(--channel) 45%, white);
   border-radius: 999px;
   background: color-mix(in srgb, var(--channel) 10%, white);
@@ -567,7 +896,7 @@
 }
 .mk-product h3 {
   margin: 16px 0 10px;
-  font-family: var(--mk-serif);
+  font-family: var(--mk-display);
   font-size: clamp(24px, 3vw, 30px);
   letter-spacing: -0.035em;
 }
@@ -636,7 +965,7 @@
 }
 .mk-showcase-text h3 {
   margin: 0 0 10px;
-  font-family: var(--mk-serif);
+  font-family: var(--mk-display);
   font-size: clamp(24px, 3vw, 32px);
   letter-spacing: -0.035em;
 }
@@ -734,9 +1063,9 @@
 }
 .mk-section h2,
 .mk-cta h2 {
-  font-size: clamp(32px, 4.2vw, 52px);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: clamp(26px, 3.4vw, 42px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
 }
 .mk-section-head h2 {
   margin: 12px 0 14px;
@@ -905,7 +1234,7 @@
   color: var(--mk-ink);
 }
 .mk a.mk-faq-contact:hover {
-  background: #14121a17;
+  background: #1d151217;
 }
 .mk-faq-contact-icon {
   display: grid;
@@ -949,31 +1278,29 @@
 .mk .mk-text-link:hover {
   text-decoration: underline;
 }
-/* The one dark band on the page: a change of tempo before the footer. */
+/* Closing block: the offer again, on the brick-red band. */
 .mk-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(36px, 6vw, 72px) 22px;
+  border-radius: 28px;
+  background: var(--mk-accent-band);
+  color: #fff;
   text-align: center;
-  padding: clamp(40px, 6vw, 84px) 22px;
-  background: var(--mk-plum);
-  border-radius: 22px;
-  color: #ffffffb8;
 }
 .mk .mk-cta h2 {
-  max-width: 690px;
-  margin: 12px auto;
+  max-width: 760px;
+  margin: 0;
   color: #fff;
+  font-size: clamp(26px, 3.6vw, 44px);
 }
-.mk .mk-cta p {
-  color: #ffffffb8;
-}
+.mk .mk-cta p,
 .mk-cta .mk-kicker {
-  color: #ffffffb8;
-}
-.mk .mk-cta a.mk-btn-light {
+  max-width: 560px;
+  margin: 0;
   color: #fff;
-  box-shadow: inset 0 0 0 1px #ffffff47;
-}
-.mk .mk-cta a.mk-btn-light:hover {
-  background: #ffffff1f;
 }
 .mk-footer {
   padding: 52px 0 24px;
@@ -1036,7 +1363,7 @@
 .mk-intro h1 {
   max-width: 930px;
   margin: 14px auto 18px;
-  font-size: clamp(30px, 5.4vw, 64px);
+  font-size: clamp(26px, 4.6vw, 52px);
   hyphens: auto;
   overflow-wrap: break-word;
 }
@@ -1201,8 +1528,7 @@
     padding-top: 54px;
   }
   .mk-hero h1 {
-    margin-top: 18px;
-    font-size: clamp(34px, 10vw, 52px);
+    font-size: clamp(28px, 8.4vw, 44px);
   }
   .mk-hero #product-demo {
     margin-top: 30px;
