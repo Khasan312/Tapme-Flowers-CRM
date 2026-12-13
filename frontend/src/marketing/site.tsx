@@ -501,7 +501,6 @@ const channels = [
   {
     id: "telegram",
     name: "Telegram",
-    soon: true,
   },
 ];
 const channelLogo = (id: string) =>
@@ -607,7 +606,7 @@ function ProductScreens() {
 function Channels() {
   return (
     <ul className="mk-channels" aria-label="Каналы">
-      {channels.map(({ id, name, soon }) => {
+      {channels.map(({ id, name }) => {
         const logo = channelLogo(id);
         return (
           <li key={id} data-channel={id}>
@@ -617,7 +616,6 @@ function Channels() {
               <i className="mk-channel-dot" aria-hidden="true" />
             )}
             {name}
-            {soon && <small>скоро</small>}
           </li>
         );
       })}
@@ -661,11 +659,10 @@ function Inbox() {
   return (
     <figure className="mk-inbox">
       <ul className="mk-inbox-sources" aria-label="Каналы">
-        {channels.map(({ id, name, soon }) => (
+        {channels.map(({ id, name }) => (
           <li key={id}>
             <img src={channelLogo(id)} alt="" />
             {name}
-            {soon && <small>скоро</small>}
           </li>
         ))}
       </ul>
