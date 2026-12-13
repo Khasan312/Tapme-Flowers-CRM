@@ -408,7 +408,8 @@
   display: none;
 }
 @media (min-width: 480px) {
-  .mk-hero h1 em {
+  .mk-hero h1 em,
+  .mk-hero h1 .mk-nowrap {
     white-space: nowrap;
   }
 }

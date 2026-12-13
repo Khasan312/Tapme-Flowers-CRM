@@ -11,7 +11,7 @@ test("opens marketing for anonymous visitors and preserves the CRM entry", async
 
   await page.goto("/?utm_source=preview");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "до выполненного заказа",
+    "ИИ-администратор",
   );
   expect(authRequests).toBe(0);
 

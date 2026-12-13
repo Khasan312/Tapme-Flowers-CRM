@@ -646,7 +646,7 @@ const inbox = [
     name: "Айдана",
     text: "Можно заказать торт на субботу к 12:00?",
     time: "10:42",
-    tag: "Новый заказ",
+    tag: "Ответил ИИ",
   },
   {
     channel: "instagram",
@@ -667,7 +667,7 @@ const inbox = [
     name: "Тимур",
     text: "Хочу записаться на завтра, 15:00",
     time: "10:18",
-    tag: "Новый заказ",
+    tag: "Записал ИИ",
   },
 ];
 
@@ -723,13 +723,14 @@ function Hero({ flowers }: { flowers?: boolean }) {
           </h1>
         ) : (
           <h1>
-            От сообщения <em>до выполненного</em> заказа
+            <span className="mk-nowrap">ИИ-администратор</span>{" "}
+            <em>для бизнеса</em> в мессенджерах
           </h1>
         )}
         <p>
           {flowers
             ? "Tapme Flowers — CRM для цветочного магазина: переписка из WhatsApp и Instagram, заказы, флористы и доставка. Подключим и настроим сами."
-            : "Tapme собирает переписку из WhatsApp и Instagram, заказы и клиентов в одной CRM. Настраиваем её под то, как работает ваш бизнес."}
+            : "Отвечает клиентам в WhatsApp, Instagram и Telegram, собирает заказы и передаёт их команде. Вы подключаетесь, когда нужно."}
         </p>
         <WaitlistForm id="waitlist" flowers={flowers} />
         <WaitlistNote />
@@ -768,6 +769,10 @@ function Trust() {
         <strong>Удаление по запросу</strong> за 30 дней.{" "}
         <a href={siteUrl("data-deletion")}>Как это сделать</a>
       </li>
+      <li>
+        <strong>ИИ в рамках вашего бизнеса.</strong> Отвечает только по данным
+        магазина и передаёт диалог сотруднику.
+      </li>
     </ul>
   );
 }
@@ -801,26 +806,26 @@ function Flowers() {
 const featureTabs = [
   {
     id: "chats",
-    tab: "Чаты",
-    line: "WhatsApp, Instagram и Telegram в одном окне. Ответьте клиенту и доведите заказ до выдачи.",
+    tab: "Отвечает в чатах",
+    line: "WhatsApp, Instagram и Telegram в одном окне. ИИ отвечает клиенту по данным вашего магазина, а сотрудник подключается в любой момент.",
     path: "product/chats",
   },
   {
     id: "orders",
-    tab: "Заказ из переписки",
-    line: "Агент читает сообщение и сам заполняет карточку заказа. Вы проверяете и сохраняете.",
+    tab: "Собирает заказ",
+    line: "ИИ читает переписку и сам заполняет карточку заказа. Вы проверяете и сохраняете.",
     path: "product/orders",
   },
   {
     id: "delivery",
-    tab: "Доставка",
+    tab: "Ведёт доставку",
     line: "Заказы разложены по окнам, курьер знает адрес, клиент видит статус по ссылке.",
     path: "product/delivery",
   },
   {
     id: "reminders",
-    tab: "Напоминания",
-    line: "CRM подскажет, кому написать сегодня. Текст сообщения ваш: измените шаблон и посмотрите.",
+    tab: "Напоминает клиентам",
+    line: "Подскажет, кому написать сегодня перед важной датой. Текст сообщения ваш: измените шаблон и посмотрите.",
     path: "product/customers",
   },
 ];
@@ -838,7 +843,7 @@ function FeatureTabs() {
       aria-labelledby="features-title"
     >
       <div className="mk-screens-head">
-        <h2 id="features-title">Попробуйте, как это работает</h2>
+        <h2 id="features-title">Что делает ИИ-администратор</h2>
         <div
           ref={list}
           role="tablist"
@@ -877,7 +882,9 @@ function FeatureTabs() {
                 Подробнее <ArrowRight size={17} aria-hidden="true" />
               </a>
             </p>
-            {feature.id === "chats" && <InboxDemo waitlistHref="#waitlist" />}
+            {feature.id === "chats" && (
+              <InboxDemo waitlistHref="#waitlist" startWithAi />
+            )}
             {feature.id === "orders" && <AutofillDemo />}
             {feature.id === "reminders" && <TemplateDemo />}
             {feature.id === "delivery" && (
@@ -1509,7 +1516,7 @@ export function MarketingSite({ path }: { path: string }) {
       guides.find(({ id }) => path === `help/${id}`)?.title;
     document.title = title
       ? `${title} · Tapme`
-      : "Tapme — переписка, заказы и доставка в одном месте";
+      : "Tapme — ИИ-администратор для бизнеса в мессенджерах";
     if (isLegal && legalDocuments[path].draft) {
       const robots = document.createElement("meta");
       robots.name = "robots";

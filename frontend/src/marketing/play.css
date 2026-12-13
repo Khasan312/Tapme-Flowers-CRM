@@ -556,3 +556,34 @@
     }
   }
 }
+.mk-play-bar .mk-play-mode {
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--mk-line);
+  gap: 4px;
+}
+.mk-play-bar .mk-play-mode button {
+  box-shadow: none;
+}
+.mk-play-bar .mk-play-mode button[aria-pressed="true"] {
+  background: var(--mk-accent-band);
+  color: #fff;
+}
+.mk-play-messages p.is-ai {
+  background: linear-gradient(135deg, #c0442b, #7f2a16);
+}
+.mk-play-messages p small {
+  display: block;
+  margin-bottom: 2px;
+  color: #ffd9cc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mk-inbox-card b[data-tag="Ответил ИИ"],
+.mk-inbox-card b[data-tag="Записал ИИ"] {
+  background: var(--mk-accent);
+  color: #fff;
+}

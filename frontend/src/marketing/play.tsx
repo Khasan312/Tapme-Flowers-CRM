@@ -317,26 +317,43 @@ const businesses: {
 
 const stages = ["Чат", "Заказ", "Оплата", "Выдача"];
 
-export function InboxDemo({ waitlistHref }: { waitlistHref: string }) {
+export function InboxDemo({
+  waitlistHref,
+  startWithAi = false,
+}: {
+  waitlistHref: string;
+  startWithAi?: boolean;
+}) {
   const [business, setBusiness] = useState(0);
   const [filter, setFilter] = useState<Channel | "all">("all");
   const [open, setOpen] = useState(0);
   // 0 new message, 1 replied, 2 draft order, 3 paid, 4 handed over
   const [step, setStep] = useState(0);
+  // Who answers: the AI administrator, or a staff member who took over.
+  const [ai, setAi] = useState(startWithAi);
+  const [aiReplied, setAiReplied] = useState(false);
 
   const current = businesses[business];
   const chat = current.chats[open];
   const stage = step < 2 ? 0 : step - 1;
-  const actions = [
-    "Ответить клиенту",
-    "Собрать заказ",
-    "Отметить оплату",
-    current.handoff,
-  ];
+  const actions = ai
+    ? [
+        "Пусть ответит ИИ",
+        "ИИ собирает заказ",
+        "Подтвердить оплату",
+        current.handoff,
+      ]
+    : ["Ответить клиенту", "Собрать заказ", "Отметить оплату", current.handoff];
 
   function pick(index: number) {
     setOpen(index);
     setStep(0);
+    setAiReplied(false);
+  }
+
+  function next() {
+    if (step === 0) setAiReplied(ai);
+    setStep(step + 1);
   }
 
   return (
@@ -357,6 +374,14 @@ export function InboxDemo({ waitlistHref }: { waitlistHref: string }) {
               {name}
             </button>
           ))}
+        </div>
+        <div role="group" aria-label="Кто отвечает" className="mk-play-mode">
+          <button type="button" aria-pressed={ai} onClick={() => setAi(true)}>
+            Отвечает ИИ
+          </button>
+          <button type="button" aria-pressed={!ai} onClick={() => setAi(false)}>
+            Отвечаю сам
+          </button>
         </div>
         <ol className="mk-play-stages" aria-label="Этапы">
           {stages.map((name, index) => (
@@ -416,7 +441,12 @@ export function InboxDemo({ waitlistHref }: { waitlistHref: string }) {
           </header>
           <div className="mk-play-messages" key={`${current.id}-${open}`}>
             <p>{chat.text}</p>
-            {step >= 1 && <p>{chat.reply}</p>}
+            {step >= 1 && (
+              <p className={aiReplied ? "is-ai" : undefined}>
+                {aiReplied && <small>ИИ-администратор</small>}
+                {chat.reply}
+              </p>
+            )}
           </div>
           {step >= 2 && (
             <div className="mk-play-order">
@@ -445,9 +475,20 @@ export function InboxDemo({ waitlistHref }: { waitlistHref: string }) {
           )}
           <footer>
             {step < 4 ? (
-              <button type="button" onClick={() => setStep(step + 1)}>
-                {actions[step]}
-              </button>
+              <>
+                <button type="button" onClick={next}>
+                  {actions[step]}
+                </button>
+                {ai && (
+                  <button
+                    type="button"
+                    className="is-quiet"
+                    onClick={() => setAi(false)}
+                  >
+                    Подключиться к диалогу
+                  </button>
+                )}
+              </>
             ) : (
               <>
                 <span>Готово. Так это работает и у вас.</span>
@@ -465,7 +506,8 @@ export function InboxDemo({ waitlistHref }: { waitlistHref: string }) {
         </div>
       </div>
       <p className="mk-play-note">
-        Пример с вымышленными данными. Выберите бизнес, канал и диалог.
+        Пример с вымышленными данными. ИИ-ответы подключаем первым компаниям при
+        запуске.
       </p>
     </div>
   );
