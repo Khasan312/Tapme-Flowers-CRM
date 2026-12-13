@@ -77,21 +77,27 @@ test("mobile visitors can use the menu, demo, FAQ and legal pages", async ({
   await expect(nav.getByRole("link", { name: "Главная" })).toBeFocused();
   await nav.getByRole("link", { name: "Попробовать демо" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Попробуйте Tapme Flowers",
+    "Попробуйте Tapme",
   );
 
+  // Walk one order from the message to the hand-off, then switch the business.
   await page.getByRole("button", { name: /Данияр/ }).click();
+  await page.getByRole("button", { name: "Ответить клиенту" }).click();
   await page.getByRole("button", { name: "Собрать заказ" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Черновик заказа" }),
-  ).toBeVisible();
-  await expect(
-    page.getByText("Букет из белых роз", { exact: true }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Смотреть пример доставки" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Букет уже в пути" }),
-  ).toBeVisible();
+  await expect(page.getByText("Черновик заказа")).toBeVisible();
+  await page.getByRole("button", { name: "Отметить оплату" }).click();
+  await page.getByRole("button", { name: "Передать флористу" }).click();
+  await expect(page.getByText("Заказ у флориста")).toBeVisible();
+  await page.getByRole("button", { name: "Салон" }).click();
+  await expect(page.getByRole("button", { name: /Камила/ })).toBeVisible();
+
+  // The order page fills the card from the message; saving needs a person.
+  await page.goto("/product/orders");
+  const save = page.getByRole("button", { name: "Проверить и сохранить" });
+  await expect(save).toBeEnabled({ timeout: 10000 });
+  await save.click();
+  await expect(page.getByText(/Сохранено/)).toBeVisible();
+  await page.goto("/demo");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     390,
   );

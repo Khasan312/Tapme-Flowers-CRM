@@ -1,0 +1,483 @@
+import { useEffect, useState } from "react";
+import "./play.css";
+
+const logos = import.meta.glob<string>("./channel-logos/*.{svg,png,webp}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const logo = (id: string) =>
+  Object.entries(logos).find(([file]) =>
+    file.startsWith(`./channel-logos/${id}.`),
+  )?.[1];
+
+const channelNames = {
+  whatsapp: "WhatsApp",
+  instagram: "Instagram",
+  telegram: "Telegram",
+} as const;
+type Channel = keyof typeof channelNames;
+
+type Chat = {
+  channel: Channel;
+  name: string;
+  text: string;
+  reply: string;
+  title: string;
+  when: string;
+  how: string;
+  sum: string;
+};
+
+// Fictional conversations. Each business ends the order with its own hand-off.
+const businesses: {
+  id: string;
+  name: string;
+  handoff: string;
+  done: string;
+  chats: Chat[];
+}[] = [
+  {
+    id: "flowers",
+    name: "Цветы",
+    handoff: "Передать флористу",
+    done: "Заказ у флориста",
+    chats: [
+      {
+        channel: "whatsapp",
+        name: "Айдана",
+        text: "Нужен букет пионов на завтра к 18:00, с открыткой",
+        reply: "Здравствуйте! 15 пионов и открытка, 4 500 сом. Оформляю?",
+        title: "Пионы, 15 шт. + открытка",
+        when: "Завтра, 18:00",
+        how: "Доставка",
+        sum: "4 500 сом",
+      },
+      {
+        channel: "instagram",
+        name: "Данияр",
+        text: "Сколько стоит 51 роза с доставкой сегодня?",
+        reply: "Здравствуйте! 51 роза, 12 000 сом, привезём к 20:00.",
+        title: "Розы красные, 51 шт.",
+        when: "Сегодня, 20:00",
+        how: "Доставка",
+        sum: "12 000 сом",
+      },
+      {
+        channel: "telegram",
+        name: "Алина",
+        text: "Можно забрать композицию в коробке в субботу утром?",
+        reply: "Да, будет готова к 10:00. 3 200 сом.",
+        title: "Композиция в коробке",
+        when: "Суббота, 10:00",
+        how: "Самовывоз",
+        sum: "3 200 сом",
+      },
+    ],
+  },
+  {
+    id: "cakes",
+    name: "Торты",
+    handoff: "Передать кондитеру",
+    done: "Заказ у кондитера",
+    chats: [
+      {
+        channel: "instagram",
+        name: "Мээрим",
+        text: "Хочу торт на 2 кг к субботе, с надписью «Алие 7 лет»",
+        reply: "Здравствуйте! Медовик 2 кг с надписью, 3 600 сом. Оформляю?",
+        title: "Медовик, 2 кг + надпись",
+        when: "Суббота, 12:00",
+        how: "Самовывоз",
+        sum: "3 600 сом",
+      },
+      {
+        channel: "whatsapp",
+        name: "Тимур",
+        text: "Нужно 30 капкейков в офис в пятницу к 15:00",
+        reply: "Здравствуйте! 30 капкейков, 4 500 сом, привезём к 15:00.",
+        title: "Капкейки, 30 шт.",
+        when: "Пятница, 15:00",
+        how: "Доставка",
+        sum: "4 500 сом",
+      },
+      {
+        channel: "telegram",
+        name: "Жанна",
+        text: "Есть чизкейк на сегодня вечером?",
+        reply: "Да, один остался. 1 800 сом, заберёте до 19:00?",
+        title: "Чизкейк классический",
+        when: "Сегодня, 19:00",
+        how: "Самовывоз",
+        sum: "1 800 сом",
+      },
+    ],
+  },
+  {
+    id: "salon",
+    name: "Салон",
+    handoff: "Передать мастеру",
+    done: "Запись у мастера",
+    chats: [
+      {
+        channel: "whatsapp",
+        name: "Камила",
+        text: "Можно записаться на маникюр завтра после 16:00?",
+        reply:
+          "Здравствуйте! Есть окно в 16:30, маникюр с покрытием 1 200 сом.",
+        title: "Маникюр с покрытием",
+        when: "Завтра, 16:30",
+        how: "В салоне",
+        sum: "1 200 сом",
+      },
+      {
+        channel: "telegram",
+        name: "Азиз",
+        text: "Стрижка и борода в субботу утром есть?",
+        reply: "Да, суббота 10:00. Стрижка и борода, 900 сом.",
+        title: "Стрижка + борода",
+        when: "Суббота, 10:00",
+        how: "В салоне",
+        sum: "900 сом",
+      },
+      {
+        channel: "instagram",
+        name: "Диана",
+        text: "Сколько стоит окрашивание, длина до плеч?",
+        reply: "Здравствуйте! От 3 500 сом. Запишу на консультацию в четверг?",
+        title: "Окрашивание, консультация",
+        when: "Четверг, 14:00",
+        how: "В салоне",
+        sum: "от 3 500 сом",
+      },
+    ],
+  },
+];
+
+const stages = ["Чат", "Заказ", "Оплата", "Выдача"];
+
+export function InboxDemo({ waitlistHref }: { waitlistHref: string }) {
+  const [business, setBusiness] = useState(0);
+  const [filter, setFilter] = useState<Channel | "all">("all");
+  const [open, setOpen] = useState(0);
+  // 0 new message, 1 replied, 2 draft order, 3 paid, 4 handed over
+  const [step, setStep] = useState(0);
+
+  const current = businesses[business];
+  const chat = current.chats[open];
+  const stage = step < 2 ? 0 : step - 1;
+  const actions = [
+    "Ответить клиенту",
+    "Собрать заказ",
+    "Отметить оплату",
+    current.handoff,
+  ];
+
+  function pick(index: number) {
+    setOpen(index);
+    setStep(0);
+  }
+
+  return (
+    <div className="mk-play">
+      <div className="mk-play-bar">
+        <div role="group" aria-label="Бизнес">
+          {businesses.map(({ id, name }, index) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={index === business}
+              onClick={() => {
+                setBusiness(index);
+                setFilter("all");
+                pick(0);
+              }}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <ol className="mk-play-stages" aria-label="Этапы">
+          {stages.map((name, index) => (
+            <li key={name} aria-current={index === stage ? "step" : undefined}>
+              {name}
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="mk-play-body">
+        <div className="mk-play-list">
+          <div role="group" aria-label="Канал">
+            <button
+              type="button"
+              aria-pressed={filter === "all"}
+              onClick={() => setFilter("all")}
+            >
+              Все
+            </button>
+            {(Object.keys(channelNames) as Channel[]).map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={filter === id}
+                aria-label={channelNames[id]}
+                onClick={() => setFilter(id)}
+              >
+                <img src={logo(id)} alt="" />
+              </button>
+            ))}
+          </div>
+          <ul>
+            {current.chats.map(({ channel, name, text }, index) =>
+              filter === "all" || filter === channel ? (
+                <li key={name}>
+                  <button
+                    type="button"
+                    aria-pressed={index === open}
+                    onClick={() => pick(index)}
+                  >
+                    <img src={logo(channel)} alt={channelNames[channel]} />
+                    <span>
+                      <strong>{name}</strong>
+                      <span>{text}</span>
+                    </span>
+                  </button>
+                </li>
+              ) : null,
+            )}
+          </ul>
+        </div>
+        <div className="mk-play-thread" aria-live="polite">
+          <header>
+            <img src={logo(chat.channel)} alt="" />
+            <strong>{chat.name}</strong>
+            <span>{channelNames[chat.channel]}</span>
+          </header>
+          <div className="mk-play-messages">
+            <p>{chat.text}</p>
+            {step >= 1 && <p>{chat.reply}</p>}
+          </div>
+          {step >= 2 && (
+            <div className="mk-play-order">
+              <div>
+                <span>{step === 2 ? "Черновик заказа" : "Заказ"}</span>
+                <b className={step >= 3 ? "is-paid" : undefined}>
+                  {step === 2 ? "Новый" : step === 3 ? "Оплачен" : current.done}
+                </b>
+              </div>
+              <strong>{chat.title}</strong>
+              <dl>
+                <div>
+                  <dt>Когда</dt>
+                  <dd>{chat.when}</dd>
+                </div>
+                <div>
+                  <dt>Как</dt>
+                  <dd>{chat.how}</dd>
+                </div>
+                <div>
+                  <dt>Сумма</dt>
+                  <dd>{chat.sum}</dd>
+                </div>
+              </dl>
+            </div>
+          )}
+          <footer>
+            {step < 4 ? (
+              <button type="button" onClick={() => setStep(step + 1)}>
+                {actions[step]}
+              </button>
+            ) : (
+              <>
+                <span>Готово. Так это работает и у вас.</span>
+                <a href={waitlistHref}>Встать в лист ожидания</a>
+                <button
+                  type="button"
+                  className="is-quiet"
+                  onClick={() => setStep(0)}
+                >
+                  Ещё раз
+                </button>
+              </>
+            )}
+          </footer>
+        </div>
+      </div>
+      <p className="mk-play-note">
+        Пример с вымышленными данными. Выберите бизнес, канал и диалог.
+      </p>
+    </div>
+  );
+}
+
+// The message is split into the facts the agent reads; each one fills a card field.
+const samples = [
+  {
+    label: "Букет с доставкой",
+    channel: "whatsapp" as Channel,
+    name: "Айдана",
+    parts: [
+      { text: "Здравствуйте! Нужен " },
+      { text: "букет из 15 пионов", field: 0 },
+      { text: " " },
+      { text: "на завтра к 18:00", field: 1 },
+      { text: ", доставка " },
+      { text: "на Токтогула, 125", field: 2 },
+      { text: ". Для " },
+      { text: "мамы, Гульнары", field: 3 },
+      { text: ". В открытку: " },
+      { text: "«С днём рождения!»", field: 4 },
+    ],
+    values: [
+      "Пионы, 15 шт.",
+      "Завтра, 18:00",
+      "Токтогула, 125",
+      "Гульнара (мама)",
+      "С днём рождения!",
+    ],
+  },
+  {
+    label: "Самовывоз",
+    channel: "instagram" as Channel,
+    name: "Данияр",
+    parts: [
+      { text: "Добрый день, хочу " },
+      { text: "25 красных роз", field: 0 },
+      { text: ", заберу сам " },
+      { text: "в субботу в 10 утра", field: 1 },
+      { text: " " },
+      { text: "из магазина", field: 2 },
+      { text: ". Это " },
+      { text: "жене, Асель", field: 3 },
+      { text: ", открытку " },
+      { text: "не нужно", field: 4 },
+    ],
+    values: [
+      "Розы красные, 25 шт.",
+      "Суббота, 10:00",
+      "Самовывоз",
+      "Асель (жена)",
+      "Без открытки",
+    ],
+  },
+];
+const fields = ["Состав", "Когда", "Куда", "Получатель", "Открытка"];
+const FILL_MS = 900;
+
+export function AutofillDemo() {
+  const [sample, setSample] = useState(0);
+  // Number of fields already filled; fields.length means the draft is ready.
+  const [filled, setFilled] = useState(0);
+  const [saved, setSaved] = useState(false);
+  const { parts, values, name, channel } = samples[sample];
+
+  useEffect(() => {
+    if (filled >= fields.length) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = setTimeout(
+      () => setFilled(still ? fields.length : filled + 1),
+      FILL_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [filled, sample]);
+
+  function restart(index: number) {
+    setSample(index);
+    setFilled(0);
+    setSaved(false);
+  }
+
+  const ready = filled >= fields.length;
+  return (
+    <div className="mk-fill">
+      <div className="mk-fill-pick" role="group" aria-label="Пример сообщения">
+        {samples.map(({ label }, index) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={index === sample}
+            onClick={() => restart(index)}
+          >
+            {label}
+          </button>
+        ))}
+        <button
+          type="button"
+          className="is-quiet"
+          onClick={() => restart(sample)}
+        >
+          Показать ещё раз
+        </button>
+      </div>
+      <div className="mk-fill-body">
+        <div className="mk-fill-chat">
+          <header>
+            <img src={logo(channel)} alt="" />
+            <strong>{name}</strong>
+            <span>{channelNames[channel]}</span>
+          </header>
+          <p>
+            {parts.map(({ text, field }) =>
+              field === undefined ? (
+                text
+              ) : (
+                <mark
+                  key={text}
+                  className={
+                    field < filled
+                      ? "is-read"
+                      : field === filled
+                        ? "is-reading"
+                        : undefined
+                  }
+                >
+                  {text}
+                </mark>
+              ),
+            )}
+          </p>
+          <small>
+            {ready
+              ? "Агент прочитал сообщение и собрал черновик."
+              : "Агент читает сообщение…"}
+          </small>
+        </div>
+        <div className="mk-fill-card" aria-live="polite">
+          <div className="mk-fill-card-head">
+            <strong>Заказ</strong>
+            <b className={saved ? "is-saved" : undefined}>
+              {saved ? "Новый" : "Черновик"}
+            </b>
+          </div>
+          <dl>
+            {fields.map((label, index) => (
+              <div
+                key={label}
+                className={index < filled ? "is-filled" : undefined}
+              >
+                <dt>{label}</dt>
+                <dd>{index < filled ? values[index] : ""}</dd>
+              </div>
+            ))}
+          </dl>
+          <footer>
+            {saved ? (
+              <span>Сохранено. Заказ появился в списке на завтра.</span>
+            ) : (
+              <button
+                type="button"
+                disabled={!ready}
+                onClick={() => setSaved(true)}
+              >
+                Проверить и сохранить
+              </button>
+            )}
+          </footer>
+        </div>
+      </div>
+      <p className="mk-play-note">
+        Пример с вымышленными данными. Черновик всегда проверяет человек.
+      </p>
+    </div>
+  );
+}

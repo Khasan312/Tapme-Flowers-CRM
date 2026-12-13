@@ -28,15 +28,14 @@ import {
   solutions,
   waitlist,
 } from "./content";
-import { ProductDemo } from "./demo";
 import { legalDocuments } from "./legal";
+import { AutofillDemo, InboxDemo } from "./play";
 import { siteUrl } from "./routes";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "@fontsource/unbounded/700.css";
 import "./site.css";
-import "./demo.css";
 
 type Link = { path: string; label: string };
 
@@ -952,6 +951,138 @@ function Subpage({ path }: { path: string }) {
       </div>
     );
 
+  if (path === "product/chats")
+    return (
+      <>
+        <Intro
+          kicker="ПРОДУКТ"
+          title="Переписка с клиентами"
+          description="WhatsApp, Instagram и Telegram в одном окне. Отвечайте клиенту и оформляйте заказ, не выходя из диалога."
+        />
+        <section className="mk-wrap mk-page-demo">
+          <InboxDemo waitlistHref={`${siteUrl()}#waitlist`} />
+          <div className="mk-page-block">
+            <h2>Что есть в разделе «Чаты»</h2>
+            <ul className="mk-page-facts">
+              <li>
+                <strong>Один список на все каналы</strong>
+                Сообщения из разных мессенджеров приходят в общий список. Фильтр
+                по каналу остаётся под рукой.
+              </li>
+              <li>
+                <strong>Видно, кто ждёт ответа</strong>
+                Отдельные вкладки: все диалоги, ждут ответа, мои и архив.
+              </li>
+              <li>
+                <strong>Папки под ваш порядок</strong>
+                Соберите чаты в группы: например, оптовые клиенты или предзаказы
+                к празднику.
+              </li>
+              <li>
+                <strong>Поиск по имени и телефону</strong>
+                Клиент находится за секунды, даже если писал полгода назад.
+              </li>
+              <li>
+                <strong>Заказы и карточка клиента рядом</strong>
+                Справа от переписки видно, что человек заказывал раньше и что в
+                работе сейчас.
+              </li>
+              <li>
+                <strong>Заказ прямо из диалога</strong>
+                Черновик собирается из сообщений. Менеджер проверяет и
+                сохраняет.
+              </li>
+            </ul>
+          </div>
+          <div className="mk-page-block">
+            <h2>Каналы</h2>
+            <ul className="mk-page-facts">
+              <li>
+                <strong>WhatsApp</strong>
+                Номер магазина для заказов: переписка, фото и QR-код оплаты.
+                Подключается через официальную платформу Meta.
+              </li>
+              <li>
+                <strong>Instagram</strong>
+                Сообщения в Direct профессионального аккаунта магазина.
+              </li>
+              <li>
+                <strong>Telegram</strong>
+                Переписка с аккаунта магазина через бота Tapme.
+              </li>
+            </ul>
+          </div>
+        </section>
+        <CTA />
+      </>
+    );
+
+  if (path === "product/orders")
+    return (
+      <>
+        <Intro
+          kicker="ПРОДУКТ"
+          title="Заказы и оплаты"
+          description="Агент читает переписку и сам заполняет карточку заказа. Вам остаётся проверить и сохранить."
+        />
+        <section className="mk-wrap mk-page-demo">
+          <AutofillDemo />
+          <div className="mk-page-block">
+            <h2>Как агент заполняет заказ</h2>
+            <ul className="mk-page-facts">
+              <li>
+                <strong>Читает сообщения клиента</strong>
+                Находит в переписке состав, дату и время, адрес, получателя и
+                текст открытки.
+              </li>
+              <li>
+                <strong>Собирает черновик</strong>
+                Поля карточки заполняются сами. То, чего в переписке нет,
+                остаётся пустым.
+              </li>
+              <li>
+                <strong>Решение за человеком</strong>
+                Менеджер проверяет черновик, правит и сохраняет. Без этого заказ
+                не создаётся.
+              </li>
+            </ul>
+          </div>
+          <div className="mk-page-block">
+            <h2>Что есть в карточке заказа</h2>
+            <ul className="mk-page-facts">
+              <li>
+                <strong>Состав с ценами</strong>
+                Каждая позиция отдельно, сумма считается сама.
+              </li>
+              <li>
+                <strong>Клиент и получатель</strong>
+                Кто заказал и кому вручить хранятся отдельно.
+              </li>
+              <li>
+                <strong>Оплата</strong>
+                QR-код уходит клиенту в переписку. Менеджер отмечает оплату, и
+                неоплаченные заказы видно сразу.
+              </li>
+              <li>
+                <strong>Этапы</strong>
+                Новый, у флориста, собран, вручён. Каждый сотрудник видит свою
+                часть.
+              </li>
+            </ul>
+            <img
+              className="mk-page-screen"
+              src={siteUrl("screens/order.jpg")}
+              alt="Карточка заказа Tapme Flowers: состав, получатель, сумма и этапы"
+              width={1200}
+              height={718}
+              loading="lazy"
+            />
+          </div>
+        </section>
+        <CTA flowers />
+      </>
+    );
+
   if (item) {
     const steps = guide?.steps ?? feature?.points ?? solution?.points ?? [];
     const parent =
@@ -1056,30 +1187,13 @@ function Subpage({ path }: { path: string }) {
       <>
         <Intro
           kicker="ИНТЕРАКТИВНОЕ ДЕМО"
-          title="Попробуйте Tapme Flowers"
-          description="Откройте сообщение, соберите черновик заказа и посмотрите, как выглядит доставка."
+          title="Попробуйте Tapme"
+          description="Выберите бизнес, откройте сообщение и доведите заказ от ответа клиенту до выдачи."
         />
-        <section className="mk-wrap mk-demo-page">
-          <ProductDemo />
-          <div className="mk-demo-next">
-            <div>
-              <h2>Хотите так же в своём магазине?</h2>
-              <p>
-                Напишите нам: покажем CRM на ваших заказах и поможем подключить
-                WhatsApp и Instagram.
-              </p>
-            </div>
-            <div className="mk-actions">
-              <a className="mk-btn mk-btn-dark" href={operator.whatsappHref}>
-                <MessageCircle size={17} aria-hidden="true" /> Написать в
-                WhatsApp
-              </a>
-              <a className="mk-btn mk-btn-light" href={siteUrl()}>
-                Как работает Tapme <ArrowRight size={17} aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+        <section className="mk-wrap mk-page-demo">
+          <InboxDemo waitlistHref={`${siteUrl()}#waitlist`} />
         </section>
+        <CTA />
       </>
     );
 
