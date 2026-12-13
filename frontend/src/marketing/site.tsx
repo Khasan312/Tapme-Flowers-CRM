@@ -371,24 +371,59 @@ function FAQ({ limit = questions.length }: { limit?: number }) {
   );
 }
 
-// A plain GET form: it opens the Google Form in a new tab and works without JavaScript.
+// With the Google Form entry ids set, the answer is sent from the page and lands in the
+// form's response sheet. Without them (or without JavaScript) the form opens Google Forms.
 function WaitlistForm({ id }: { id?: string }) {
+  const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
+  const inPage = Boolean(waitlist.shopEntry && waitlist.phoneEntry);
+
+  if (state === "sent") {
+    return (
+      <p id={id} className="mk-waitlist-done" role="status">
+        Спасибо, вы в листе ожидания. Напишем в WhatsApp, когда подойдёт ваша
+        очередь.
+      </p>
+    );
+  }
+
   return (
     <form
       id={id}
       className="mk-waitlist"
-      action={waitlist.formUrl}
+      action={`${waitlist.formUrl}/viewform`}
       method="get"
       target="_blank"
       rel="noopener"
+      onSubmit={(event) => {
+        if (!inPage) return;
+        event.preventDefault();
+        setState("sending");
+        // Google answers with an opaque response, so a network error is the only failure we can see.
+        fetch(`${waitlist.formUrl}/formResponse`, {
+          method: "POST",
+          mode: "no-cors",
+          body: new URLSearchParams(
+            new FormData(event.currentTarget) as unknown as Record<
+              string,
+              string
+            >,
+          ),
+        }).then(
+          () => setState("sent"),
+          () => {
+            setState("idle");
+            window.open(`${waitlist.formUrl}/viewform`, "_blank", "noopener");
+          },
+        );
+      }}
     >
-      {waitlist.shopEntry && <input type="hidden" name="usp" value="pp_url" />}
       <input
         type="text"
         name={waitlist.shopEntry || undefined}
         aria-label="Название магазина"
         placeholder="Название магазина"
         autoComplete="organization"
+        required={inPage}
       />
       <input
         type="tel"
@@ -396,8 +431,11 @@ function WaitlistForm({ id }: { id?: string }) {
         aria-label="Номер WhatsApp"
         placeholder="Номер WhatsApp"
         autoComplete="tel"
+        required={inPage}
       />
-      <button type="submit">Встать в лист ожидания</button>
+      <button type="submit" disabled={state === "sending"}>
+        {state === "sending" ? "Отправляем…" : "Встать в лист ожидания"}
+      </button>
     </form>
   );
 }
@@ -405,9 +443,8 @@ function WaitlistForm({ id }: { id?: string }) {
 function WaitlistNote() {
   return (
     <p className="mk-waitlist-note">
-      Откроется короткая форма. Напишем в WhatsApp, когда подойдёт ваша очередь.
-      Отправляя форму, вы принимаете{" "}
-      <a href={siteUrl("privacy")}>политику конфиденциальности</a>.
+      Напишем в WhatsApp, когда подойдёт ваша очередь. Отправляя форму, вы
+      принимаете <a href={siteUrl("privacy")}>политику конфиденциальности</a>.
     </p>
   );
 }

@@ -218,11 +218,12 @@ export const operatorEn = {
   location: "Bishkek, Kyrgyz Republic",
 } as const;
 
-// Waitlist answers go to a Google Form that opens in a new tab.
-// To pre-fill it from the site, paste the entry ids from the form's "Get pre-filled link".
+// Waitlist answers are stored in a Google Form (and its linked response sheet).
+// entry ids come from the form's "Get pre-filled link"; while they are empty the site
+// opens the Google Form in a new tab instead of sending from the page.
 export const waitlist = {
   formUrl:
-    "https://docs.google.com/forms/d/1OyxAHF3OBHRfnDlmCTsefnsI75qWdliGutZRs1uRL7E/viewform",
+    "https://docs.google.com/forms/d/1OyxAHF3OBHRfnDlmCTsefnsI75qWdliGutZRs1uRL7E",
   shopEntry: "",
   phoneEntry: "",
   offer: "Первым магазинам — бесплатно на время запуска",

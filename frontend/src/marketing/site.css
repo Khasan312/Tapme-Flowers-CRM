@@ -490,6 +490,20 @@
 .mk-waitlist button:hover {
   background: var(--mk-accent-active);
 }
+.mk .mk-waitlist-done {
+  max-width: 620px;
+  margin: 0;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--mk-ink);
+  font-size: 17px;
+  font-weight: 600;
+}
+.mk-waitlist button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
 .mk .mk-hero .mk-wrap > .mk-waitlist-note,
 .mk-waitlist-note {
   max-width: 620px;
