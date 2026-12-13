@@ -897,6 +897,24 @@ function Subpage({ path }: { path: string }) {
         />
         <section className="mk-wrap mk-demo-page">
           <ProductDemo />
+          <div className="mk-demo-next">
+            <div>
+              <h2>Хотите так же в своём магазине?</h2>
+              <p>
+                Напишите нам: покажем CRM на ваших заказах и поможем подключить
+                WhatsApp и Instagram.
+              </p>
+            </div>
+            <div className="mk-actions">
+              <a className="mk-btn mk-btn-dark" href={operator.whatsappHref}>
+                <MessageCircle size={17} aria-hidden="true" /> Написать в
+                WhatsApp
+              </a>
+              <a className="mk-btn mk-btn-light" href={siteUrl()}>
+                Как работает Tapme <ArrowRight size={17} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
         </section>
       </>
     );
