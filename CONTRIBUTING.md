@@ -1,4 +1,4 @@
-# Как работать с Git в Tapme Flowers
+# Как работать с Git в Tapme
 
 Эти правила действуют для всех участников проекта. Обычная задача проходит путь:
 
@@ -44,7 +44,7 @@ hotfix ниже. Рабочий адрес CRM: <https://tapme.kg/crm-flowers/>.
 ## Один раз после клонирования
 
 ```bash
-git clone https://github.com/Khasan312/Tapme-Flowers-CRM.git
+git clone https://github.com/tapme-kg/tapme.git
 cd Tapme-Flowers-CRM
 git fetch origin
 git switch develop

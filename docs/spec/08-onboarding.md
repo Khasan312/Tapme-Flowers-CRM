@@ -1,6 +1,6 @@
 # 08. Подключение магазина и первый вход сотрудников
 
-Решение: D-20. Макеты: `design-onboarding/png/1-setup.png` (чек-лист),
+Решение: D-20. Макеты: `docs/design/design-onboarding/png/1-setup.png` (чек-лист),
 `2-channels.png`, `3-points.png`, `4-first-login.png`.
 
 ## 1. Цель
