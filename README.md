@@ -1,13 +1,29 @@
-# Tapme Flowers
+# Tapme
 
-CRM для цветочных магазинов: Django REST Framework + PostgreSQL, React/TypeScript,
-Celery + Redis. Исходный дизайн `tapme-flowers-v1.html` сохранён.
+Tapme — ИИ-администратор для бизнеса в мессенджерах: чаты WhatsApp, Instagram и
+Telegram, заказы, клиенты и напоминания в одной CRM. Первое направление —
+Tapme Flowers, CRM для цветочных магазинов (адрес `/crm-flowers/`).
+
+Стек: Django REST Framework + PostgreSQL, React/TypeScript, Celery + Redis.
+
+## Где что лежит
+
+| Путь | Что там |
+| --- | --- |
+| `backend/` | API и бизнес-логика (Django) |
+| `frontend/` | CRM и сайт (React), сайт — `frontend/src/marketing/` |
+| `infra/` | Деплой: production (`infra/cd/`), staging (`infra/staging/`), защита веток (`infra/github/`) |
+| `scripts/` | Резервные копии и служебные проверки |
+| `docs/` | Архитектура, деплой, релизы, ТЗ (`docs/spec/`), юридическое (`docs/legal/`), инструкции (`docs/runbooks/`) |
+| `docs/design/` | Макеты и HTML-вёрстка |
+| `docs/history/` | Старые планы, заметки и журнал сессий — только для справки |
+
+Как вносить изменения, выпускать релизы и hotfix: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Интерфейс перенесён по структуре макета: общий поиск, разделы настроек,
 плитки и задачи заказов, страницы клиентов, напоминания и доставка по окнам.
-[Сверка и снимки](docs/design-audit/README.md).
-Сначала прочитайте [SESSION_HANDOFF.md](SESSION_HANDOFF.md), если продолжаете работу.
-Правила Git для команды, PR, релизы и hotfix: [CONTRIBUTING.md](CONTRIBUTING.md).
+[Сверка и снимки](docs/design-audit/README.md). Исходный макет —
+[docs/history/tapme-flowers-v1.html](docs/history/tapme-flowers-v1.html).
 
 Панель администраторов TapMe для подключения магазинов и выдачи первого доступа
 владельцу: [инструкция](docs/runbooks/platform-access.md). Локально — `/platform/`,
@@ -371,8 +387,8 @@ docker compose --profile app --profile jobs stop
 пока не подключены; плановый внешний мониторинг и копии вне сервера нужно настроить
 на выбранной площадке до пилота.
 
-[Архитектура](docs/ARCHITECTURE.md) · [План](DEVELOPMENT_PLAN.md) ·
-[Точка продолжения](SESSION_HANDOFF.md).
+[Архитектура](docs/ARCHITECTURE.md) · [План первой версии](docs/history/DEVELOPMENT_PLAN.md) ·
+[Журнал сессий](docs/history/SESSION_HANDOFF.md).
 
 Автоматическая сборка и обновление сервера через GitHub Actions: [docs/CI_CD.md](docs/CI_CD.md).
 Ветки `develop`/`main`, выпуск по Git-тегам и hotfix: [docs/RELEASES.md](docs/RELEASES.md).

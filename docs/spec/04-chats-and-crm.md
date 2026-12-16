@@ -1,6 +1,6 @@
 # 04. Чаты и CRM переписки
 
-Решения: D-14, D-15, D-16, D-19, D-23. Макеты: `design-crm/png/1-chats.png`,
+Решения: D-14, D-15, D-16, D-19, D-23. Макеты: `docs/design/design-crm/png/1-chats.png`,
 `2-clients.png`, `3-client-card.png`, `4-mobile.png`.
 
 ## 1. Цель
