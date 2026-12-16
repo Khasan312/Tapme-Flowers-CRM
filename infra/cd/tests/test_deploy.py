@@ -21,6 +21,8 @@ with (root / "calls.jsonl").open("a") as log:
     log.write(json.dumps(args) + "\n")
 if args[0] == "login":
     sys.stdin.read()
+if args[:2] == ["image", "inspect"] and os.environ.get("FAKE_LEGACY_IMAGES"):
+    sys.exit(0 if "khasan312/tapme-flowers-crm" in args[2] else 1)
 if "tapme-core" in args and "create" in args and "gateway" in args:
     (root / "edge-network").touch()
 if "tapme-core" not in args and ("run" in args or "up" in args):
@@ -90,9 +92,10 @@ class DeployTests(unittest.TestCase):
         old.mkdir(parents=True)
         shutil.copy(SOURCE / "release.yaml", old / "release.yaml")
 
-    def run_deploy(self, failure="", sha=NEW_SHA):
+    def run_deploy(self, failure="", sha=NEW_SHA, legacy_images=False):
         env = {
             **os.environ,
+            "FAKE_LEGACY_IMAGES": "1" if legacy_images else "",
             "PATH": f"{self.bin}:{os.environ['PATH']}",
             "TAPME_DEPLOY_ROOT": str(self.root),
             "GHCR_TOKEN": "test-token-must-never-be-printed",
@@ -157,6 +160,23 @@ class DeployTests(unittest.TestCase):
                 self.assertIn("--no-recreate", args)
             if "tapme-blue" in args and "stop" in args:
                 self.assertEqual(args[-2:], ["beat", "worker"])
+
+    def test_previous_release_from_old_repository_name_is_retagged(self):
+        result = self.run_deploy(legacy_images=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        tags = [args for args in self.calls() if args[:1] == ["tag"]]
+        self.assertEqual(tags, [
+            [
+                "tag",
+                f"ghcr.io/khasan312/tapme-flowers-crm-{component}:{OLD_SHA}",
+                f"ghcr.io/tapme-kg/tapme-{component}:{OLD_SHA}",
+            ]
+            for component in ("api", "web")
+        ])
+
+    def test_current_images_are_not_retagged(self):
+        self.assertEqual(self.run_deploy().returncode, 0)
+        self.assertFalse(any(args[:1] == ["tag"] for args in self.calls()))
 
     def test_migration_failure_does_not_touch_live_release(self):
         self.assertNotEqual(self.run_deploy("migrate").returncode, 0)
