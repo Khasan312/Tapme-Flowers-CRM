@@ -156,6 +156,8 @@ TAPME_AI_ENABLED = os.getenv("TAPME_AI_ENABLED", "false").lower() == "true"
 TAPME_AI_MODE = os.getenv("TAPME_AI_MODE", "mistral")
 TAPME_AI_MODEL = os.getenv("TAPME_AI_MODEL", "ministral-8b-2512")
 MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY", "")
+# Empty means the EU endpoint. Changing the region requires updating the privacy policy.
+MISTRAL_SERVER_URL = os.getenv("MISTRAL_SERVER_URL", "").strip()
 # Optional local trial: only this fake conversation may reach the external model.
 TAPME_AI_TEST_CHAT_ID = os.getenv("TAPME_AI_TEST_CHAT_ID", "").strip()
 CELERY_BEAT_SCHEDULE["extract-order-drafts"] = {

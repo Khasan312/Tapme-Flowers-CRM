@@ -42,7 +42,8 @@
     handle_path /crm-flowers/* {
         root * /srv/frontend
         header Cache-Control "no-cache"
-        try_files {path} /index.html
+        # Legal pages are also built as static HTML for crawlers without JavaScript.
+        try_files {path} {path}.html /index.html
         file_server
     }
     # Customer tracking links keep their existing public address.

@@ -82,12 +82,15 @@ test("mobile visitors can use the menu, demo, FAQ and legal pages", async ({
     "Политика конфиденциальности",
     "Публичная оферта",
     "Пользовательское соглашение",
+    "Удаление данных",
+    "Privacy Policy",
+    "Data Deletion",
   ]) {
     await footer.getByRole("link", { name }).click();
     await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      "noindex",
-    );
+    // Only the draft offer stays out of search results.
+    await expect(
+      page.locator('meta[name="robots"][content="noindex"]'),
+    ).toHaveCount(name === "Публичная оферта" ? 1 : 0);
   }
 });

@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { staticLegalPages } from "./static-legal-pages";
 
 const proxy = {
   "/api": {
@@ -10,7 +11,7 @@ const proxy = {
 
 export default defineConfig(({ command, isPreview }) => ({
   base: command === "build" || isPreview ? "/crm-flowers/" : "/",
-  plugins: [react()],
+  plugins: [react(), staticLegalPages()],
   server: { strictPort: true, proxy },
   preview: { strictPort: true, proxy },
 }));

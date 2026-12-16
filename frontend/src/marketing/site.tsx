@@ -22,7 +22,14 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { BrandBadge } from "./brand";
-import { features, guides, legalLinks, questions, solutions } from "./content";
+import {
+  features,
+  guides,
+  legalLinks,
+  operator,
+  questions,
+  solutions,
+} from "./content";
 import { ProductDemo } from "./demo";
 import { legalDocuments } from "./legal";
 import { siteUrl } from "./routes";
@@ -53,7 +60,7 @@ const navigation = [
       })),
     ],
   },
-  { label: "Компания", links: [{ path: "company", label: "О Tapme Flowers" }] },
+  { label: "Компания", links: [{ path: "company", label: "О Tapme" }] },
   {
     label: "Помощь",
     links: [
@@ -92,11 +99,9 @@ function SiteLink({ link, current }: { link: Link; current?: string }) {
 
 function Logo() {
   return (
-    <a className="mk-logo" href={siteUrl()} aria-label="Tapme Flowers, главная">
+    <a className="mk-logo" href={siteUrl()} aria-label="Tapme, главная">
       <BrandBadge className="mk-logo-mark" size={34} />
-      <span>
-        tapme <b>Flowers</b>
-      </span>
+      <span>tapme</span>
     </a>
   );
 }
@@ -298,7 +303,13 @@ function Footer() {
           ))}
         </div>
         <div className="mk-footer-bottom">
-          <span>© {new Date().getFullYear()} Tapme Flowers · Бишкек</span>
+          <span>
+            © {new Date().getFullYear()} Tapme · {operator.name} ·{" "}
+            <a href={operator.phoneHref}>{operator.phone}</a> ·{" "}
+            <a href={`mailto:${operator.supportEmail}`}>
+              {operator.supportEmail}
+            </a>
+          </span>
           <nav aria-label="Правовая информация">
             {legalLinks.map((link) => (
               <a key={link.path} href={siteUrl(link.path)}>
@@ -391,7 +402,7 @@ function Home() {
       <section className="mk-hero">
         <div className="mk-wrap">
           <span className="mk-kicker">
-            <Sparkles size={15} /> CRM ДЛЯ ЦВЕТОЧНЫХ МАГАЗИНОВ
+            <Sparkles size={15} /> TAPME FLOWERS · CRM ДЛЯ ЦВЕТОЧНЫХ МАГАЗИНОВ
           </span>
           <h1>
             От первого сообщения
@@ -527,11 +538,17 @@ function Subpage({ path }: { path: string }) {
 
   if (document)
     return (
-      <>
-        <Intro kicker="ПРАВОВАЯ ИНФОРМАЦИЯ" title={document.title} />
+      <div lang={document.lang}>
+        <Intro
+          kicker={document.lang === "en" ? "LEGAL" : "ПРАВОВАЯ ИНФОРМАЦИЯ"}
+          title={document.title}
+        />
         <article className="mk-wrap mk-section mk-article">
           <p className="mk-legal-notice">{document.notice}</p>
-          <nav className="mk-legal-toc" aria-label="Содержание">
+          <nav
+            className="mk-legal-toc"
+            aria-label={document.lang === "en" ? "Contents" : "Содержание"}
+          >
             {document.sections.map(({ title }, i) => (
               <a key={title} href={`#section-${i + 1}`}>
                 {title}
@@ -546,7 +563,12 @@ function Subpage({ path }: { path: string }) {
               ))}
             </section>
           ))}
-          <nav className="mk-related" aria-label="Другие документы">
+          <nav
+            className="mk-related"
+            aria-label={
+              document.lang === "en" ? "Other documents" : "Другие документы"
+            }
+          >
             {legalLinks
               .filter((link) => link.path !== path)
               .map((link) => (
@@ -556,7 +578,7 @@ function Subpage({ path }: { path: string }) {
               ))}
           </nav>
         </article>
-      </>
+      </div>
     );
 
   if (item) {
@@ -732,11 +754,11 @@ function Subpage({ path }: { path: string }) {
       <>
         <Intro
           kicker="КОМПАНИЯ"
-          title="О Tapme Flowers"
-          description="Мы создаём CRM для цветочных магазинов в Кыргызстане."
+          title="О Tapme"
+          description="Мы помогаем бизнесу в Кыргызстане вести переписку с клиентами и заказы в одном месте. Первый продукт — Tapme Flowers, CRM для цветочных магазинов."
         />
         <section className="mk-wrap mk-section mk-article">
-          <h2>Зачем мы делаем Tapme Flowers</h2>
+          <h2>С чего мы начали: Tapme Flowers</h2>
           <p>
             Цветочный заказ может начаться в WhatsApp, измениться в Instagram и
             закончиться у двери получателя. Мы собрали переписку, состав заказа,
@@ -759,7 +781,7 @@ function Subpage({ path }: { path: string }) {
 
   return (
     <Intro
-      kicker="TAPME FLOWERS"
+      kicker="TAPME"
       title="Страница не найдена"
       description={
         detail
@@ -786,9 +808,9 @@ export function MarketingSite({ path }: { path: string }) {
       solutions.find(({ id }) => path === `solutions/${id}`)?.title ??
       guides.find(({ id }) => path === `help/${id}`)?.title;
     document.title = title
-      ? `${title} · Tapme Flowers`
-      : "Tapme Flowers — CRM для цветочных магазинов";
-    if (isLegal) {
+      ? `${title} · Tapme`
+      : "Tapme — переписка, заказы и доставка в одном месте";
+    if (isLegal && legalDocuments[path].draft) {
       const robots = document.createElement("meta");
       robots.name = "robots";
       robots.content = "noindex";
