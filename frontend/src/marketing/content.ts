@@ -124,11 +124,39 @@ export const guides = [
   },
 ] as const;
 
+export const steps = [
+  {
+    title: "Клиент пишет",
+    description:
+      "Сообщения из WhatsApp и Instagram приходят в CRM, где отвечает вся команда.",
+  },
+  {
+    title: "Вы оформляете заказ",
+    description:
+      "Состав, дата и получатель сохраняются в карточке прямо из переписки.",
+  },
+  {
+    title: "Клиент платит",
+    description:
+      "Отправьте QR-код в WhatsApp, проверьте оплату и отметьте её в заказе.",
+  },
+  {
+    title: "Заказ у получателя",
+    description:
+      "Команда собирает заказ, курьер везёт, клиент видит статус по ссылке.",
+  },
+] as const;
+
 export const questions = [
   {
-    title: "Что такое Tapme Flowers?",
+    title: "Что такое Tapme?",
     answer:
-      "Это CRM для цветочных магазинов. В ней команда ведёт переписку, заказы, клиентов и доставку от первого сообщения до вручения букета.",
+      "Tapme — ИИ-администратор для бизнеса, который продаёт в мессенджерах. Он собирает заказы из переписки, ведёт доставку и напоминает клиентам о важных датах. ИИ-ответы клиентам подключаем первым компаниям при запуске. Первый готовый продукт — Tapme Flowers для цветочных магазинов.",
+  },
+  {
+    title: "Подойдёт ли Tapme, если у меня не цветочный магазин?",
+    answer:
+      "Сейчас готова версия для цветочных магазинов. Следующая — для кондитерских и магазинов подарков. Напишите нам, как устроены ваши заказы: так мы поймём, что добавить.",
   },
   {
     title: "Можно ли посмотреть CRM без аккаунта?",
@@ -143,7 +171,7 @@ export const questions = [
   {
     title: "Можно ли подключить WhatsApp и Instagram?",
     answer:
-      "В CRM есть разделы для подключения WhatsApp и Instagram. Доступность канала зависит от настроек интеграции и прав на аккаунт магазина.",
+      "В CRM есть разделы для подключения WhatsApp и Instagram. Доступность канала зависит от настроек интеграции и прав на аккаунт магазина. Telegram пока в планах.",
   },
   {
     title: "Что делает ИИ в переписке?",
@@ -178,6 +206,7 @@ export const operator = {
   location: "г. Бишкек, Кыргызская Республика",
   phone: "+996 558 628 228",
   phoneHref: "tel:+996558628228",
+  whatsappHref: "https://wa.me/996558628228",
   privacyEmail: "admin@tapme.kg",
   securityEmail: "admin@tapme.kg",
   supportEmail: "admin@tapme.kg",
@@ -187,4 +216,16 @@ export const operator = {
 export const operatorEn = {
   name: `Individual Entrepreneur Osmonaliev Arsen Almazbekovich (${operator.name})`,
   location: "Bishkek, Kyrgyz Republic",
+} as const;
+
+// Waitlist answers are posted from the page to a Google Form and land in its linked
+// response sheet. The entry ids belong to the form's three questions.
+export const waitlist = {
+  formUrl:
+    "https://docs.google.com/forms/d/1OyxAHF3OBHRfnDlmCTsefnsI75qWdliGutZRs1uRL7E",
+  shopEntry: "entry.445196675",
+  phoneEntry: "entry.1405742615",
+  businessEntry: "entry.113709108",
+  offer: "Первым компаниям — бесплатно на время запуска",
+  flowersOffer: "Первым 10 магазинам — бесплатно до 8 Марта",
 } as const;

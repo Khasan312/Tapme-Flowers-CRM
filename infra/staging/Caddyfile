@@ -10,7 +10,7 @@
         X-Robots-Tag "noindex, nofollow, noarchive"
         X-Flower-Environment staging
         X-Flower-Revision {$IMAGE_TAG}
-        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
     }
     respond /robots.txt "User-agent: *\nDisallow: /\n" 200
     @api path /api/* /health/

@@ -10,7 +10,7 @@ export function BrandBadge({
   return (
     <img
       className={className}
-      src={siteUrl("favicon.svg")}
+      src={siteUrl(size < 20 ? "favicon.svg" : "brand/tapme-icon.svg")}
       width={size}
       height={size}
       alt=""
