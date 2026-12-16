@@ -6,7 +6,7 @@ umask 077
 sha=${1:?Usage: deploy.sh FULL_DEVELOP_COMMIT_SHA}
 [[ $sha =~ ^[0-9a-f]{40}$ ]] || { echo 'Expected a full commit SHA.' >&2; exit 2; }
 export TAPME_STAGING_ROOT=${TAPME_STAGING_ROOT:-$HOME/apps/flower-crm-staging}
-export TAPME_STAGING_IMAGE_PREFIX=${TAPME_STAGING_IMAGE_PREFIX:-ghcr.io/khasan312/tapme-flowers-crm}
+export TAPME_STAGING_IMAGE_PREFIX=${TAPME_STAGING_IMAGE_PREFIX:-ghcr.io/tapme-kg/tapme}
 root=$TAPME_STAGING_ROOT
 env_file=$root/.env.staging
 [[ -f $root/.deploy-enabled ]] || { echo 'Staging deployment is disabled.' >&2; exit 2; }

@@ -11,12 +11,12 @@
 приём вебхуков и исходящая очередь).
 
 Макеты этой версии:
-- «Чаты» — `design-crm/png/5-chats-monday.png`, вёрстка
-  `design-kit/screens/crm-5-chats-monday.html`;
-- «Настройки → Каналы» — `design-onboarding/png/5-channel-manual.png`, вёрстка
-  `design-kit/screens/onboarding-5-channel-manual.html`.
+- «Чаты» — `docs/design/design-crm/png/5-chats-monday.png`, вёрстка
+  `docs/design/design-kit/screens/crm-5-chats-monday.html`;
+- «Настройки → Каналы» — `docs/design/design-onboarding/png/5-channel-manual.png`, вёрстка
+  `docs/design/design-kit/screens/onboarding-5-channel-manual.html`.
 
-Полный дизайн чата (`design-crm/png/1-chats.png`) — цель следующих этапов.
+Полный дизайн чата (`docs/design/design-crm/png/1-chats.png`) — цель следующих этапов.
 
 ## 1. Что входит и что нет
 
@@ -369,8 +369,8 @@ HH:MM», ответственный (выбор из владельца и ме�
 docs/spec/README.md (правила разработки и «Определение готовности»),
 docs/spec/12-chats-monday.md целиком и разделы основного ТЗ, на которые он ссылается
 (docs/spec/03-channels.md FR-CH-010…013 и FR-CH-020, docs/spec/04-chats-and-crm.md §2).
-Дизайн — design-kit/screens/crm-5-chats-monday.html и
-design-kit/screens/onboarding-5-channel-manual.html (классы и стили — design-kit/css/).
+Дизайн — docs/design/design-kit/screens/crm-5-chats-monday.html и
+docs/design/design-kit/screens/onboarding-5-channel-manual.html (классы и стили — docs/design/design-kit/css/).
 Работаем в режиме TAPME_META_MODE=fake; реальные запросы к Meta в тестах запрещены.
 ```
 
@@ -382,7 +382,7 @@ design-kit/screens/onboarding-5-channel-manual.html (классы и стили 
 затем реализуй. Соблюдай слои модульного монолита и изоляцию компаний. Пиши тесты к
 каждому требованию. В конце запусти проверки из «Определения готовности»
 (docs/spec/README.md), приложи вывод, перечисли выполненные требования и что не
-сделано, обнови SESSION_HANDOFF.md. Commit/push — только по нашей просьбе.
+сделано, обнови docs/history/SESSION_HANDOFF.md. Commit/push — только по нашей просьбе.
 ```
 
 Для frontend добавить:

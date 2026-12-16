@@ -28,8 +28,20 @@ class WebRoutesTests(unittest.TestCase):
     def setUp(self):
         self.routes = {
             "/crm-flowers/": (200, {"Content-Type": "text/html"}, PAGE),
+            "/crm-flowers/login": (200, {"Content-Type": "text/html"}, PAGE),
             "/track/existing-customer-link": (200, {}, b"tracking"),
         }
+        for path, title in (
+            ("privacy", "Политика конфиденциальности"),
+            ("data-deletion", "Удаление данных"),
+            ("en/privacy", "Privacy Policy"),
+            ("en/data-deletion", "Data Deletion"),
+        ):
+            self.routes["/crm-flowers/" + path] = (
+                200,
+                {"Content-Type": "text/html; charset=utf-8"},
+                f"<h1>{title}</h1>".encode(),
+            )
         for path in ("/", "/crm-flowers"):
             self.routes[path + "?view=customers&business=example"] = (
                 308,

@@ -1,7 +1,7 @@
 # 03. Каналы: WhatsApp Cloud API и Instagram Direct
 
-Решения: D-01, D-02, D-03, D-11, D-19, D-21. Макеты: `design-onboarding/png/2-channels.png`,
-`design-onboarding/png/1-setup.png` (шаг WhatsApp).
+Решения: D-01, D-02, D-03, D-11, D-19, D-21. Макеты: `docs/design/design-onboarding/png/2-channels.png`,
+`docs/design/design-onboarding/png/1-setup.png` (шаг WhatsApp).
 
 ## 1. Цель
 

@@ -20,8 +20,8 @@ from tapme.orders.application.extraction import (
 )
 from tapme.orders.infrastructure.extractors import SYSTEM_PROMPT, MistralChatExtractor
 
-# Uncached USD / million tokens; official inference pricing checked 2026-10-26.
-PRICES = {"ministral-3b-2512": (0.10, 0.10), "ministral-8b-2512": (0.15, 0.15)}
+# Uncached USD / million tokens: list price checked 2026-10-26 plus 10% for the EU endpoint.
+PRICES = {"ministral-3b-2512": (0.11, 0.11), "ministral-8b-2512": (0.165, 0.165)}
 
 
 def match(actual, expected):

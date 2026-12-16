@@ -7,7 +7,7 @@ x-logging: &logging
     max-file: "3"
 
 x-app: &app
-  image: ${TAPME_STAGING_IMAGE_PREFIX:-ghcr.io/khasan312/tapme-flowers-crm}-api:${IMAGE_TAG:?Set commit SHA}
+  image: ${TAPME_STAGING_IMAGE_PREFIX:-ghcr.io/tapme-kg/tapme}-api:${IMAGE_TAG:?Set commit SHA}
   env_file: ${TAPME_STAGING_ROOT:?Set staging root}/.env.staging
   environment:
     DJANGO_DEBUG: "false"
@@ -89,7 +89,7 @@ services:
       - photos:/data/media
       - scheduler:/data/celery
   web:
-    image: ${TAPME_STAGING_IMAGE_PREFIX:-ghcr.io/khasan312/tapme-flowers-crm}-web:${IMAGE_TAG}
+    image: ${TAPME_STAGING_IMAGE_PREFIX:-ghcr.io/tapme-kg/tapme}-web:${IMAGE_TAG}
     environment:
       PUBLIC_DOMAIN: ${PUBLIC_DOMAIN}
       IMAGE_TAG: ${IMAGE_TAG}
@@ -110,7 +110,7 @@ services:
       timeout: 5s
       retries: 24
   assets:
-    image: ${TAPME_STAGING_IMAGE_PREFIX:-ghcr.io/khasan312/tapme-flowers-crm}-web:${IMAGE_TAG}
+    image: ${TAPME_STAGING_IMAGE_PREFIX:-ghcr.io/tapme-kg/tapme}-web:${IMAGE_TAG}
     profiles: [init]
     entrypoint: [/bin/sh, -c]
     command: ["cp -a /srv/frontend/assets/. /srv/shared-assets/"]

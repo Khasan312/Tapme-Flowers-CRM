@@ -1,7 +1,7 @@
 # 01. Компания и несколько точек
 
-Решения: D-17, D-18. Макет: `design-onboarding/png/3-points.png`, переключатель
-точек внизу бокового меню на всех макетах `design-onboarding/`.
+Решения: D-17, D-18. Макет: `docs/design/design-onboarding/png/3-points.png`, переключатель
+точек внизу бокового меню на всех макетах `docs/design/design-onboarding/`.
 
 ## 1. Цель
 
