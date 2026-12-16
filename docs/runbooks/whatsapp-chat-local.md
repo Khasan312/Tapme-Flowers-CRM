@@ -1,6 +1,6 @@
 # WhatsApp: макеты пилота и локальная проверка
 
-Реализованы рабочие экраны `design-kit/screens/crm-5-chats-monday.html` и
+Реализованы рабочие экраны `docs/design/design-kit/screens/crm-5-chats-monday.html` и
 `onboarding-5-channel-manual.html`. В локальном окружении используется
 `TAPME_META_MODE=fake`: реальных обращений к Meta и сообщений клиентам нет.
 Данные проверки создаются в отдельных временных магазинах E2E.
