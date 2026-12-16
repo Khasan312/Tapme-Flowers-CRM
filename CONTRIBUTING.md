@@ -44,7 +44,7 @@ hotfix ниже. Рабочий адрес CRM: <https://tapme.kg/crm-flowers/>.
 ## Один раз после клонирования
 
 ```bash
-git clone https://github.com/Khasan312/Tapme-Flowers-CRM.git
+git clone https://github.com/tapme-kg/tapme.git
 cd Tapme-Flowers-CRM
 git fetch origin
 git switch develop
