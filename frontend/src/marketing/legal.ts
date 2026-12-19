@@ -9,8 +9,8 @@ type LegalDocument = {
 };
 
 // One effective date for every legal page. Set it to the day the pages go live on tapme.kg.
-const effectiveRu = "7 декабря 2026 года";
-const effectiveEn = "December 7, 2026";
+const effectiveRu = "19 декабря 2026 года";
+const effectiveEn = "December 19, 2026";
 
 export const legalDocuments: Record<string, LegalDocument> = {
   privacy: {

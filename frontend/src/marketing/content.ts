@@ -222,7 +222,7 @@ export const operatorEn = {
 
 // Waitlist answers are posted from the page to a Google Form and land in its linked
 // response sheet. The entry ids belong to the form's three questions.
-// Form "Tapme - заявки с сайта", owned by the tapme.kg Google Workspace (admin@tapme.kg),
+// Form "Tapme - заявки с сайта", owned by the tapme.kg Google Workspace,
 // linked to the sheet "Tapme - заявки с сайта (ответы)". formUrl is the public responder id.
 export const waitlist = {
   formUrl:
