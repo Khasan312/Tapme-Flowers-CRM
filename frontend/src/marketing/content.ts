@@ -207,9 +207,11 @@ export const operator = {
   phone: "+996 558 628 228",
   phoneHref: "tel:+996558628228",
   whatsappHref: "https://wa.me/996558628228",
-  privacyEmail: "admin@tapme.kg",
-  securityEmail: "admin@tapme.kg",
-  supportEmail: "admin@tapme.kg",
+  // A Workspace group, not the admin account: the admin address is not published
+  // (phishing and password guessing), and every group member sees the mail.
+  privacyEmail: "support@tapme.kg",
+  securityEmail: "support@tapme.kg",
+  supportEmail: "support@tapme.kg",
 } as const;
 
 // Keep the registered Cyrillic name next to the transliteration for Meta reviewers.

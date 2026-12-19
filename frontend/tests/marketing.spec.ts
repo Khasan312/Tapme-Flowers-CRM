@@ -51,6 +51,16 @@ test("opens marketing for anonymous visitors and preserves the CRM entry", async
   await expect(product).toHaveAttribute("aria-expanded", "false");
   await expect(product).toBeFocused();
 
+  await expect(
+    page.getByRole("link", { name: "Войти", exact: true }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Вход для клиентов" })
+    .click();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole("button", { name: "Войти в CRM" })).toBeVisible();
+  await page.goto("/flowers");
   await page.getByRole("link", { name: "Войти", exact: true }).click();
   await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByRole("button", { name: "Войти в CRM" })).toBeVisible();

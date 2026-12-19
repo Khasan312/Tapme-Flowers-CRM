@@ -259,9 +259,11 @@ function Header({ path }: { path: string }) {
           </a>
         </nav>
         <div className="mk-header-actions">
-          <a className="mk-login" href={siteUrl("login")}>
-            Войти
-          </a>
+          {path === "flowers" ? (
+            <a className="mk-login" href={siteUrl("login")}>
+              Войти
+            </a>
+          ) : null}
           <a
             className="mk-btn mk-btn-dark mk-header-demo"
             href={`${siteUrl()}#waitlist`}
@@ -288,47 +290,88 @@ function Header({ path }: { path: string }) {
   );
 }
 
-const footerLinks = [
-  { path: "product", label: "Возможности" },
-  { path: "demo", label: "Интерактивное демо" },
-  { path: "faq", label: "Частые вопросы" },
-  { path: "support", label: "Поддержка" },
-  { path: "company", label: "О Tapme" },
+const footerGroups = [
+  {
+    title: "Продукт",
+    links: [
+      { path: "flowers", label: "Tapme Flowers" },
+      { path: "demo", label: "Интерактивное демо" },
+      { path: "product", label: "Возможности" },
+      // The header shows the login only on the Flowers page; shop staff who open
+      // the main page still need a way into the CRM.
+      { path: "login", label: "Вход для клиентов" },
+    ],
+  },
+  {
+    title: "Компания",
+    links: [
+      { path: "company", label: "О Tapme" },
+      { path: "support", label: "Поддержка" },
+      { path: "faq", label: "Частые вопросы" },
+    ],
+  },
 ];
 
 function Footer() {
+  const ruLegal = legalLinks.filter((link) => !link.path.startsWith("en/"));
+  const enLegal = legalLinks.filter((link) => link.path.startsWith("en/"));
   return (
     <footer className="mk-footer">
       <div className="mk-wrap">
         <div className="mk-footer-main">
           <div className="mk-footer-brand">
             <Logo />
-            <p>
-              Переписка с клиентами, заказы и доставка в одном рабочем
-              пространстве.
-            </p>
+            <p>ИИ-администратор для бизнеса в мессенджерах.</p>
+            <ul className="mk-footer-contacts">
+              <li>
+                <a href={operator.phoneHref}>{operator.phone}</a>
+              </li>
+              <li>
+                <a href={`mailto:${operator.supportEmail}`}>
+                  {operator.supportEmail}
+                </a>
+              </li>
+              <li>{operator.location}</li>
+            </ul>
           </div>
-          <nav className="mk-footer-links" aria-label="Разделы сайта">
-            {footerLinks.map((link) => (
-              <SiteLink key={link.path} link={link} />
-            ))}
+          {footerGroups.map((group) => (
+            <nav
+              key={group.title}
+              className="mk-footer-col"
+              aria-label={group.title}
+            >
+              <h2>{group.title}</h2>
+              <ul>
+                {group.links.map((link) => (
+                  <li key={link.path}>
+                    <a href={siteUrl(link.path)}>{link.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <nav className="mk-footer-col" aria-label="Правовая информация">
+            <h2>Документы</h2>
+            <ul>
+              {ruLegal.map((link) => (
+                <li key={link.path}>
+                  <a href={siteUrl(link.path)}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+            <ul className="mk-footer-en" lang="en">
+              {enLegal.map((link) => (
+                <li key={link.path}>
+                  <a href={siteUrl(link.path)}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
           </nav>
         </div>
         <div className="mk-footer-bottom">
           <span>
-            © {new Date().getFullYear()} Tapme · {operator.name} ·{" "}
-            <a href={operator.phoneHref}>{operator.phone}</a> ·{" "}
-            <a href={`mailto:${operator.supportEmail}`}>
-              {operator.supportEmail}
-            </a>
+            © {new Date().getFullYear()} Tapme · {operator.name}
           </span>
-          <nav aria-label="Правовая информация">
-            {legalLinks.map((link) => (
-              <a key={link.path} href={siteUrl(link.path)}>
-                {link.label}
-              </a>
-            ))}
-          </nav>
         </div>
       </div>
     </footer>
