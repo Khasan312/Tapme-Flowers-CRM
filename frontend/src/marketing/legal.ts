@@ -8,10 +8,14 @@ type LegalDocument = {
   sections: { title: string; paragraphs: string[] }[];
 };
 
+// One effective date for every legal page. Set it to the day the pages go live on tapme.kg.
+const effectiveRu = "7 декабря 2026 года";
+const effectiveEn = "December 7, 2026";
+
 export const legalDocuments: Record<string, LegalDocument> = {
   privacy: {
     title: "Политика конфиденциальности",
-    notice: "Действует с 7 декабря 2026 года. Обновлена 13 декабря 2026 года.",
+    notice: `Действует с ${effectiveRu}.`,
     sections: [
       {
         title: "Владелец сервиса",
@@ -170,7 +174,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
   },
   terms: {
     title: "Пользовательское соглашение",
-    notice: "Действует с 7 декабря 2026 года.",
+    notice: `Действует с ${effectiveRu}.`,
     sections: [
       {
         title: "Доступ к сервису",
@@ -207,7 +211,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
   },
   "data-deletion": {
     title: "Удаление данных",
-    notice: "Действует с 7 декабря 2026 года.",
+    notice: `Действует с ${effectiveRu}.`,
     sections: [
       {
         title: "Как отправить запрос",
@@ -250,8 +254,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
   "en/privacy": {
     lang: "en",
     title: "Privacy Policy",
-    notice:
-      "Effective December 7, 2026. Updated December 13, 2026. This is a translation of the Russian version.",
+    notice: `Effective ${effectiveEn}. This is a translation of the Russian version.`,
     sections: [
       {
         title: "Who we are",
@@ -328,7 +331,7 @@ export const legalDocuments: Record<string, LegalDocument> = {
   "en/data-deletion": {
     lang: "en",
     title: "Data Deletion",
-    notice: "Effective December 7, 2026.",
+    notice: `Effective ${effectiveEn}.`,
     sections: [
       {
         title: "How to request deletion",
