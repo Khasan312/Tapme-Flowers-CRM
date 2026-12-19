@@ -297,6 +297,9 @@ const footerGroups = [
       { path: "flowers", label: "Tapme Flowers" },
       { path: "demo", label: "Интерактивное демо" },
       { path: "product", label: "Возможности" },
+      // The header shows the login only on the Flowers page; shop staff who open
+      // the main page still need a way into the CRM.
+      { path: "login", label: "Вход для клиентов" },
     ],
   },
   {
