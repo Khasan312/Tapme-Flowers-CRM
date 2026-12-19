@@ -1,7 +1,7 @@
 # 07. Напоминания: экран «Кому написать сегодня» и сценарии
 
-Решения: D-12, D-13, D-24. Макеты: `design-reminders/v2/png/1-list.png` (главный экран),
-`design-reminders/v2/png/4-settings-scenarios.png` (настройки). Из невыбранного варианта 2
+Решения: D-12, D-13, D-24. Макеты: `docs/design/design-reminders/v2/png/1-list.png` (главный экран),
+`docs/design/design-reminders/v2/png/4-settings-scenarios.png` (настройки). Из невыбранного варианта 2
 берутся две вещи: подсказка «в прошлом году на этот повод» и автоотметка «Написали».
 
 ## 1. Текущее состояние

@@ -14,7 +14,9 @@ env_file=$root/.env.production
 export PUBLIC_DOMAIN
 PUBLIC_DOMAIN=$(sed -n 's/^PUBLIC_DOMAIN=//p' "$env_file" | tr -d '\r')
 [[ $PUBLIC_DOMAIN =~ ^[a-zA-Z0-9]([a-zA-Z0-9.-]*[a-zA-Z0-9])?$ ]] || { echo 'Invalid PUBLIC_DOMAIN.' >&2; exit 2; }
-export TAPME_IMAGE_PREFIX=ghcr.io/khasan312/tapme-flowers-crm
+export TAPME_IMAGE_PREFIX=ghcr.io/tapme-kg/tapme
+# Releases built before the repository moved to the tapme-kg organization.
+legacy_image_prefix=ghcr.io/khasan312/tapme-flowers-crm
 
 mkdir -p "$root/state" "$root/releases" "$root/backups" "$root/gateway"
 chmod 755 "$root/gateway"
@@ -27,6 +29,19 @@ if [[ -f $root/state/current ]]; then
     read -r old_color old_sha < "$root/state/current"
     [[ $old_color =~ ^(blue|green)$ && $old_sha =~ ^[0-9a-f]{40}$ ]] || { echo 'Invalid deployment state.' >&2; exit 2; }
     [[ $old_sha != "$sha" ]] || { echo "Already deployed: $sha"; exit 0; }
+fi
+
+# Rollback starts the previous release by its image name, so give a release
+# built under the old repository name the new name before anything changes.
+if [[ -n $old_sha ]]; then
+    for component in api web; do
+        image=$TAPME_IMAGE_PREFIX-$component:$old_sha
+        legacy=$legacy_image_prefix-$component:$old_sha
+        if ! docker image inspect "$image" >/dev/null 2>&1 \
+            && docker image inspect "$legacy" >/dev/null 2>&1; then
+            docker tag "$legacy" "$image"
+        fi
+    done
 fi
 color=blue
 [[ $old_color != blue ]] || color=green
@@ -150,5 +165,19 @@ fi
 printf '%s %s\n' "$color" "$sha" > "$root/state/current.next"
 mv "$root/state/current.next" "$root/state/current"
 committed=1
+
+# The privacy policy promises 30 days of backup retention. Prune only after a
+# successful release and always keep the three newest dumps for recovery.
+shopt -s nullglob
+dumps=("$root"/backups/*.dump)
+shopt -u nullglob
+if (( ${#dumps[@]} > 3 )); then
+    for dump in "${dumps[@]:0:${#dumps[@]}-3}"; do
+        if [[ -n $(find "$dump" -mtime +30) ]]; then
+            rm -f -- "$dump"
+        fi
+    done
+fi
+
 echo "Deployed $sha in slot $color. Previous web/API containers remain available for recovery."
 echo "Public HTTPS also requires DNS for $PUBLIC_DOMAIN to point to this server."

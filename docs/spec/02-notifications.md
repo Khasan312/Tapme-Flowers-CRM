@@ -1,7 +1,7 @@
 # 02. Уведомления: звук, push на телефон, Telegram, поток событий
 
-Решение: D-10. Макеты: `design-crm/png/4-mobile.png` (push), `design-onboarding/png/2-channels.png`
-(карточка «Уведомления о чатах»), `design-onboarding/png/4-first-login.png` (разрешение push).
+Решение: D-10. Макеты: `docs/design/design-crm/png/4-mobile.png` (push), `docs/design/design-onboarding/png/2-channels.png`
+(карточка «Уведомления о чатах»), `docs/design/design-onboarding/png/4-first-login.png` (разрешение push).
 
 ## 1. Цель
 

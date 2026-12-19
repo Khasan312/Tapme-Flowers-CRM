@@ -1,4 +1,4 @@
-# Как работать с Git в Tapme Flowers
+# Как работать с Git в Tapme
 
 Эти правила действуют для всех участников проекта. Обычная задача проходит путь:
 
@@ -44,7 +44,7 @@ hotfix ниже. Рабочий адрес CRM: <https://tapme.kg/crm-flowers/>.
 ## Один раз после клонирования
 
 ```bash
-git clone https://github.com/Khasan312/Tapme-Flowers-CRM.git
+git clone https://github.com/tapme-kg/tapme.git
 cd Tapme-Flowers-CRM
 git fetch origin
 git switch develop
@@ -136,7 +136,9 @@ git pull --ff-only origin develop
 
 ## Плановый релиз на production
 
-1. Убеждаемся, что нужные задачи уже слиты в `develop`.
+1. Убеждаемся, что нужные задачи уже слиты в `develop`. Если в выпуске впервые
+   публикуются или меняются юридические страницы, через обычный PR в `develop` ставим
+   день выпуска в `effectiveRu` и `effectiveEn` (`frontend/src/marketing/legal.ts`).
 2. Открываем PR: **base `main`, compare `develop`**.
 3. Дожидаемся ревью и трёх успешных проверок, сливаем через **Merge pull request**.
 4. Обновляем ссылки и выбираем новое имя тега. Например, для первого планового

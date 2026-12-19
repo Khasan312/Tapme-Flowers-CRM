@@ -1,3 +1,9 @@
+{
+    servers {
+        max_header_size 32KB
+    }
+}
+
 {$PUBLIC_DOMAIN} {
     encode zstd gzip
     request_body {
@@ -7,15 +13,14 @@
         X-Content-Type-Options nosniff
         Referrer-Policy no-referrer
         X-Frame-Options DENY
-        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
     }
     handle /api/* {
-        reverse_proxy api:8000
+        reverse_proxy api:8000 {
+            header_up X-Tapme-Client-IP {remote_host}
+        }
     }
     handle /health/ {
-        reverse_proxy api:8000
-    }
-    handle /admin/* {
         reverse_proxy api:8000
     }
     handle_path /static/* {
@@ -32,7 +37,8 @@
     handle_path /crm-flowers/* {
         root * /srv/frontend
         header Cache-Control "no-cache"
-        try_files {path} /index.html
+        # Legal pages are also built as static HTML for crawlers without JavaScript.
+        try_files {path} {path}.html /index.html
         file_server
     }
     # Customer tracking links keep their existing public address.

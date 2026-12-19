@@ -77,11 +77,23 @@ def check(base):
         assert mime.startswith("image/"), (path, mime)
         # Public icons have stable names and must refresh after a release.
         assert "no-cache" in headers.get("Cache-Control", ""), path
+    # Meta's crawlers read these pages without running JavaScript.
+    for path, text in (
+        ("privacy", "Политика конфиденциальности"),
+        ("data-deletion", "Удаление данных"),
+        ("en/privacy", "Privacy Policy"),
+        ("en/data-deletion", "Data Deletion"),
+    ):
+        status, headers, body = get("/crm-flowers/" + path)
+        assert status == 200, (path, status)
+        assert "text/html" in headers["Content-Type"], path
+        assert f"<h1>{text}</h1>" in body.decode(), path
+    assert get("/crm-flowers/login")[2] == html
     assert get("/crm-flowers/assets/absent.js")[0] == 404
     assert get("/track/existing-customer-link")[0] == 200
     assert get("/unknown-page")[0] == 404
     print(
-        "Web routes verified: redirects, query strings, JS/CSS, icons, cache, public tracking, 404."
+        "Web routes verified: redirects, query strings, JS/CSS, icons, cache, public tracking, legal pages, 404."
     )
 
 

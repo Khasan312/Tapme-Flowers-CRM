@@ -28,20 +28,21 @@
 | [10-roadmap.md](10-roadmap.md) | Фазы, задачи с зависимостями, критерии выхода, план пилота | `T-`, `S-` |
 | [11-open-questions-and-risks.md](11-open-questions-and-risks.md) | Открытые вопросы с ответственными, риски и меры | `Q-`, `R-` |
 | [12-chats-monday.md](12-chats-monday.md) | **Пилот:** чаты WhatsApp к понедельнику 19.10 — рамки, ручное подключение, план на выходные, проверка | `CM-`, `M-` |
+| [13-auto-order-and-bot.md](13-auto-order-and-bot.md) | Автозаказ из переписки (шаг 1) и бот-приёмщик: ИИ понимает, бот спрашивает готовыми текстами (шаг 2) | `FR-AO`, `FR-AB`, `AO-`, `AB-` |
 | [../runbooks/meta-whatsapp-manual-connect.md](../runbooks/meta-whatsapp-manual-connect.md) | Инструкция подключения номера у Meta (для встречи) | — |
 
 Макеты (HTML + PNG, генераторы в Python). Для переноса дизайна в код используйте
-читаемую вёрстку с общими CSS: [`design-kit/index.html`](../../design-kit/index.html)
-(оглавление всех экранов) и [`design-kit/README.md`](../../design-kit/README.md).
+читаемую вёрстку с общими CSS: [`docs/design/design-kit/index.html`](../design/design-kit/index.html)
+(оглавление всех экранов) и [`docs/design/design-kit/README.md`](../design/design-kit/README.md).
 
 | Макет | Где |
 | --- | --- |
-| Напоминания — выбран вариант 1 «Кому написать сегодня» | `design-reminders/v2/png/1-list.png` |
-| Настройки напоминаний — сценарии | `design-reminders/v2/png/4-settings-scenarios.png` |
-| Чаты, Клиенты, Карточка клиента, телефон менеджера | `design-crm/png/1-chats.png` … `4-mobile.png` |
-| Подключение, Каналы, Точки, первый вход сотрудника | `design-onboarding/png/1-setup.png` … `4-first-login.png` |
+| Напоминания — выбран вариант 1 «Кому написать сегодня» | `docs/design/design-reminders/v2/png/1-list.png` |
+| Настройки напоминаний — сценарии | `docs/design/design-reminders/v2/png/4-settings-scenarios.png` |
+| Чаты, Клиенты, Карточка клиента, телефон менеджера | `docs/design/design-crm/png/1-chats.png` … `4-mobile.png` |
+| Подключение, Каналы, Точки, первый вход сотрудника | `docs/design/design-onboarding/png/1-setup.png` … `4-first-login.png` |
 
-Варианты 2 и 3 напоминаний и мобильная очередь (`design-reminders/v2/png/2-…`, `3-…`, `5-…`)
+Варианты 2 и 3 напоминаний и мобильная очередь (`docs/design/design-reminders/v2/png/2-…`, `3-…`, `5-…`)
 не выбраны; из варианта 2 взяты две вещи, указанные в [07-reminders.md](07-reminders.md).
 
 ## Воспроизведение макетов
@@ -51,15 +52,15 @@
 Из корня репозитория:
 
 ```sh
-python3 design-reminders/v2/build_v2.py
-python3 design-crm/build_crm.py
-python3 design-onboarding/build_onb.py
+python3 docs/design/design-reminders/v2/build_v2.py
+python3 docs/design/design-crm/build_crm.py
+python3 docs/design/design-onboarding/build_onb.py
 cd frontend
 npx playwright install chromium
 cd ..
-NODE_PATH=./frontend/node_modules node design-reminders/v2/shoot.cjs
-NODE_PATH=./frontend/node_modules node design-crm/shoot.cjs
-NODE_PATH=./frontend/node_modules node design-onboarding/shoot.cjs
+NODE_PATH=./frontend/node_modules node docs/design/design-reminders/v2/shoot.cjs
+NODE_PATH=./frontend/node_modules node docs/design/design-crm/shoot.cjs
+NODE_PATH=./frontend/node_modules node docs/design/design-onboarding/shoot.cjs
 ```
 
 HTML открывается через `file://`; отдельные Chrome и сервер на порту 8765 не нужны.

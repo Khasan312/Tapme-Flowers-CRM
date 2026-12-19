@@ -31,6 +31,7 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "config.middleware.limit_api_accept_header",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -155,6 +156,8 @@ TAPME_AI_ENABLED = os.getenv("TAPME_AI_ENABLED", "false").lower() == "true"
 TAPME_AI_MODE = os.getenv("TAPME_AI_MODE", "mistral")
 TAPME_AI_MODEL = os.getenv("TAPME_AI_MODEL", "ministral-8b-2512")
 MISTRAL_API_KEY = os.getenv("MISTRAL_API_KEY", "")
+# Empty means the EU endpoint. Changing the region requires updating the privacy policy.
+MISTRAL_SERVER_URL = os.getenv("MISTRAL_SERVER_URL", "").strip()
 # Optional local trial: only this fake conversation may reach the external model.
 TAPME_AI_TEST_CHAT_ID = os.getenv("TAPME_AI_TEST_CHAT_ID", "").strip()
 CELERY_BEAT_SCHEDULE["extract-order-drafts"] = {
@@ -168,7 +171,8 @@ STATIC_ROOT = (
 CSRF_TRUSTED_ORIGINS = [
     origin for origin in os.getenv("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if origin
 ]
-if os.getenv("DJANGO_TRUST_PROXY") == "true":
+TRUST_PROXY = os.getenv("DJANGO_TRUST_PROXY") == "true"
+if TRUST_PROXY:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_SSL_REDIRECT = not DEBUG
 SECURE_HSTS_SECONDS = 31536000 if not DEBUG else 0

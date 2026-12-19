@@ -7,9 +7,9 @@
         X-Content-Type-Options nosniff
         Referrer-Policy no-referrer
         X-Frame-Options DENY
-        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://docs.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
     }
-    @api path /api/* /health/ /admin/*
+    @api path /api/* /health/
     handle @api {
         reverse_proxy {$API_UPSTREAM} {
             # Preserve HTTPS across the second, private proxy hop.
@@ -42,7 +42,8 @@
     handle_path /crm-flowers/* {
         root * /srv/frontend
         header Cache-Control "no-cache"
-        try_files {path} /index.html
+        # Legal pages are also built as static HTML for crawlers without JavaScript.
+        try_files {path} {path}.html /index.html
         file_server
     }
     # Customer tracking links keep their existing public address.
