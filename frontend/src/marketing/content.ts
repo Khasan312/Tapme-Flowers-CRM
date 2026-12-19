@@ -222,12 +222,14 @@ export const operatorEn = {
 
 // Waitlist answers are posted from the page to a Google Form and land in its linked
 // response sheet. The entry ids belong to the form's three questions.
+// Form "Tapme - заявки с сайта", owned by the tapme.kg Google Workspace (admin@tapme.kg),
+// linked to the sheet "Tapme - заявки с сайта (ответы)". formUrl is the public responder id.
 export const waitlist = {
   formUrl:
-    "https://docs.google.com/forms/d/1OyxAHF3OBHRfnDlmCTsefnsI75qWdliGutZRs1uRL7E",
-  shopEntry: "entry.445196675",
-  phoneEntry: "entry.1405742615",
-  businessEntry: "entry.113709108",
+    "https://docs.google.com/forms/d/e/1FAIpQLSdxeDABqWvUBBxBC-M9Sr2pI4HD0nKca9Oc6QYGh_YDjQanuA",
+  shopEntry: "entry.1686491193",
+  phoneEntry: "entry.1394017097",
+  businessEntry: "entry.1854880412",
   offer: "Первым компаниям — бесплатно на время запуска",
   flowersOffer: "Первым 10 магазинам — бесплатно до 8 Марта",
 } as const;

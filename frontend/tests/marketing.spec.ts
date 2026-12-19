@@ -26,7 +26,7 @@ test("opens marketing for anonymous visitors and preserves the CRM entry", async
   await page.getByLabel("Номер WhatsApp").first().fill("+996 555 000 000");
   await page.getByRole("button", { name: "Связаться с нами" }).first().click();
   await expect(page.getByText("Спасибо, заявка у нас")).toBeVisible();
-  expect(posted).toContain("entry.1405742615=%2B996+555+000+000");
+  expect(posted).toContain("entry.1394017097=%2B996+555+000+000");
 
   // The main site sends florists to the Tapme Flowers page with its real CRM screens.
   await page.getByRole("link", { name: "Открыть Tapme Flowers" }).click();
